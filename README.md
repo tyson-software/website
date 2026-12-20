@@ -26,8 +26,16 @@ tysonsoftware/
 ├── api/
 │   └── waitlist.js             # Vercel Node.js Function (validation, honeypot, Custom Metrics)
 ├── assets/
-│   ├── favicon.svg             # Geometric Tyson Software monogram
-│   └── og-image.png            # 1200×630 Open Graph preview artwork
+│   ├── favicon.svg                               # Vector Tyson Software T-bolt icon
+│   ├── favicon-32x32.png                         # 32×32 PNG favicon fallback
+│   ├── apple-touch-icon.png                      # 180×180 iOS home screen icon
+│   ├── site.webmanifest                          # Web app manifest referencing bolt icons
+│   ├── tyson-software-logo-transparent.png       # Cropped transparent header/footer lockup
+│   ├── tyson-software-logo-dark-320x132.png      # Official horizontal dark logo (1x)
+│   ├── tyson-software-logo-dark-1280x528.png     # Official horizontal dark logo (4x)
+│   ├── tyson-software-bolt-dark-512.png          # Official square T-bolt mark (512px)
+│   ├── tyson-software-bolt-dark-1024.png         # Official square T-bolt mark (1024px)
+│   └── og-image.png                              # 1200×630 Open Graph preview artwork
 ├── tests/
 │   └── waitlist.test.mjs       # Automated unit & HTTP integration tests
 ├── dev-server.mjs              # Local static + /api/waitlist preview server

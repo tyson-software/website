@@ -90,7 +90,7 @@ test('POST forwards valid signup to WAITLIST_WEBHOOK_URL when configured', async
   }
 });
 
-test('dev-server serves index.html, favicon.svg, and POST /api/waitlist with 200', async () => {
+test('dev-server serves index.html, brand assets, and POST /api/waitlist with 200', async () => {
   const server = createDevServer({ quiet: true });
   await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
   const { port } = server.address();
@@ -100,10 +100,31 @@ test('dev-server serves index.html, favicon.svg, and POST /api/waitlist with 200
     const home = await fetch(`${base}/`);
     assert.equal(home.status, 200);
     assert.match(home.headers.get('content-type') || '', /text\/html/);
+    const html = await home.text();
+    assert.match(html, /data-nav-target="just-dont-blunder">Just Don't Blunder<\/a>/);
+    assert.match(html, /data-nav-target="lyria-journal">Lyria<\/a>/);
+    assert.match(html, /data-nav-target="sunday-voice">Sunday Voice<\/a>/);
+    assert.match(html, /Exceptional care\./);
+    assert.doesNotMatch(html, /Unreasonable care\./);
 
-    const favicon = await fetch(`${base}/assets/favicon.svg`);
-    assert.equal(favicon.status, 200);
-    assert.match(favicon.headers.get('content-type') || '', /image\/svg\+xml/);
+    const expectedAssets = [
+      ['/assets/favicon.svg', /image\/svg\+xml/],
+      ['/assets/favicon-32x32.png', /image\/png/],
+      ['/assets/apple-touch-icon.png', /image\/png/],
+      ['/assets/tyson-software-logo-transparent.png', /image\/png/],
+      ['/assets/tyson-software-logo-dark-320x132.png', /image\/png/],
+      ['/assets/tyson-software-logo-dark-1280x528.png', /image\/png/],
+      ['/assets/tyson-software-bolt-dark-512.png', /image\/png/],
+      ['/assets/tyson-software-bolt-dark-1024.png', /image\/png/],
+      ['/assets/og-image.png', /image\/png/],
+      ['/assets/site.webmanifest', /application\/manifest\+json/],
+    ];
+
+    for (const [assetPath, mimeRegex] of expectedAssets) {
+      const res = await fetch(`${base}${assetPath}`);
+      assert.equal(res.status, 200, `${assetPath} should return 200`);
+      assert.match(res.headers.get('content-type') || '', mimeRegex, `${assetPath} MIME mismatch`);
+    }
 
     const signup = await fetch(`${base}/api/waitlist`, {
       method: 'POST',
