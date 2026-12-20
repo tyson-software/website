@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tyson Software — Independent Apps Crafted with Precision</title>
+  <meta name="description" content="Tyson Software is an independent software studio by Tyson Williams crafting focused web apps: Just Don't Blunder, Lyria Journal, and Sunday Voice (coming soon).">
+  <meta name="theme-color" content="#0B0C0F">
+  <link rel="canonical" href="https://tyson.software/">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://tyson.software/">
+  <meta property="og:site_name" content="Tyson Software">
+  <meta property="og:title" content="Tyson Software — Independent Apps Crafted with Precision">
+  <meta property="og:description" content="Explore Just Don't Blunder, Lyria Journal, and Sunday Voice (coming soon) — focused software built with quiet obsession.">
+  <meta property="og:image" content="https://tyson.software/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Tyson Software — Independent Apps Crafted with Precision">
+  <meta name="twitter:description" content="Explore Just Don't Blunder, Lyria Journal, and Sunday Voice (coming soon).">
+  <meta name="twitter:image" content="https://tyson.software/assets/og-image.png">
+
+  <!-- Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Lora:ital,wght@0,400;0,500;1,400;1,500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="/styles/tokens.css">
+  <link rel="stylesheet" href="/styles/base.css">
+  <link rel="stylesheet" href="/styles/components.css">
+  <link rel="stylesheet" href="/styles/previews.css">
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "Tyson Software",
+      "legalName": "Tyson Software LLC",
+      "url": "https://tyson.software",
+      "email": "tyson@tyson.software",
+      "founder": {
+        "@type": "Person",
+        "name": "Tyson Williams"
+      },
+      "sameAs": [
+        "https://github.com/tyson-software"
+      ],
+      "makesOffer": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "Just Don't Blunder",
+          "url": "https://justdontblunder.com",
+          "applicationCategory": "GameApplication",
+          "operatingSystem": "Web"
+        },
+        {
+          "@type": "SoftwareApplication",
+          "name": "Lyria Journal",
+          "url": "https://lyria-journal.com",
+          "applicationCategory": "LifestyleApplication",
+          "operatingSystem": "Web"
+        },
+        {
+          "@type": "SoftwareApplication",
+          "name": "Sunday Voice",
+          "applicationCategory": "MusicApplication",
+          "operatingSystem": "Web"
+        }
+      ]
+    }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <!-- Sticky Architectural Header -->
+  <header id="site-header" class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand-link" aria-label="Tyson Software Home">
+        <svg class="brand-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <rect width="64" height="64" rx="14" fill="#13151B"/>
+          <rect x="1.5" y="1.5" width="61" height="61" rx="12.5" stroke="#F4F2EC" stroke-opacity="0.16" stroke-width="1.5"/>
+          <path d="M16 19H48V25.5H35.5V47H28.5V25.5H16V19Z" fill="#F4F2EC"/>
+          <circle cx="44.5" cy="43.5" r="3.5" fill="#E2AC6B"/>
+        </svg>
+        <span>Tyson Software</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="#work" class="nav-link" data-nav-target="work">Work</a>
+        <a href="#sunday-voice" class="nav-link" data-nav-target="sunday-voice">Sunday Voice</a>
+        <a href="#ethos" class="nav-link" data-nav-target="ethos">Ethos</a>
+        <a href="#contact" class="nav-link" data-nav-target="contact">Contact</a>
+        <a href="#sunday-waitlist" class="nav-cta">Early Access</a>
+      </nav>
+
+      <button
+        id="mobile-menu-btn"
+        class="mobile-menu-btn"
+        type="button"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="mobile-drawer"
+      >
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M3 6H17M3 10H17M3 14H17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer Backdrop & Menu -->
+  <div id="mobile-backdrop" class="mobile-backdrop" aria-hidden="true"></div>
+  <nav id="mobile-drawer" class="mobile-drawer" aria-label="Mobile navigation" aria-hidden="true">
+    <div class="mobile-drawer-links">
+      <a href="#just-dont-blunder" class="mobile-drawer-link"><span>Just Don't Blunder</span><span class="mono">01</span></a>
+      <a href="#lyria-journal" class="mobile-drawer-link"><span>Lyria Journal</span><span class="mono">02</span></a>
+      <a href="#sunday-voice" class="mobile-drawer-link"><span>Sunday Voice</span><span class="mono">03</span></a>
+      <a href="#ethos" class="mobile-drawer-link"><span>Studio Ethos</span><span class="mono">04</span></a>
+      <a href="#contact" class="mobile-drawer-link"><span>Contact</span><span class="mono">↗</span></a>
+    </div>
+  </nav>
+
+  <main id="main-content">
+    <!-- Hero Section -->
+    <section id="top" class="hero" data-spotlight="default">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Independent Studio · Tyson Williams</p>
+          <h1 class="hero-headline">
+            Software crafted with <span class="display-italic">quiet obsession.</span>
+          </h1>
+          <p class="hero-lead">
+            Small, focused web apps built for sharper play, musical storytelling, and confident singing—engineered for zero bloat and instant delight.
+          </p>
+          <div class="hero-actions">
+            <a id="hero-explore-cta" href="#work" class="btn btn-primary">
+              <span>Explore the apps</span>
+              <svg class="btn-arrow btn-arrow-down" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M8 3.25V12.75M8 12.75L4 8.75M8 12.75L12 8.75" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+            <a id="hero-sunday-cta" href="#sunday-waitlist" class="btn btn-ghost">
+              <span>Sunday Voice early access</span>
+              <svg class="btn-arrow btn-arrow-right" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3.25 8H12.75M12.75 8L8.75 4M12.75 8L8.75 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Interactive 3-App Directory Rail -->
+        <aside class="app-rail" aria-label="Studio product index">
+          <div class="app-rail-header">
+            <span>Index · 03 Products</span>
+            <span class="app-rail-hint">Hover to preview</span>
+          </div>
+
+          <a href="#just-dont-blunder" class="app-rail-item" data-spotlight-target="jdb">
+            <span class="app-rail-num">01</span>
+            <div class="app-rail-meta">
+              <div class="app-rail-title">
+                <span class="app-rail-swatch app-rail-swatch--jdb" aria-hidden="true"></span>
+                <span>Just Don't Blunder</span>
+              </div>
+              <p class="app-rail-sub">Chess blunder trainer · zero account</p>
+            </div>
+            <span class="app-rail-status">Live →</span>
+          </a>
+
+          <a href="#lyria-journal" class="app-rail-item" data-spotlight-target="lyria">
+            <span class="app-rail-num">02</span>
+            <div class="app-rail-meta">
+              <div class="app-rail-title">
+                <span class="app-rail-swatch app-rail-swatch--lyria" aria-hidden="true"></span>
+                <span>Lyria Journal</span>
+              </div>
+              <p class="app-rail-sub">Turn personal journal entries into songs</p>
+            </div>
+            <span class="app-rail-status">Live →</span>
+          </a>
+
+          <a href="#sunday-voice" class="app-rail-item" data-spotlight-target="sunday">
+            <span class="app-rail-num">03</span>
+            <div class="app-rail-meta">
+              <div class="app-rail-title">
+                <span class="app-rail-swatch app-rail-swatch--sunday" aria-hidden="true"></span>
+                <span>Sunday Voice</span>
+              </div>
+              <p class="app-rail-sub">Christian vocal training on uplifting music</p>
+            </div>
+            <span class="app-rail-status">Soon →</span>
+          </a>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Work Chapters -->
+    <div id="work">
+      <!-- CHAPTER 01: Just Don't Blunder -->
+      <section id="just-dont-blunder" class="chapter">
+        <div class="container chapter-grid">
+          <div class="chapter-narrative reveal">
+            <div class="chapter-index-row">
+              <span class="eyebrow">01 / Chess Trainer</span>
+              <span class="chapter-status chapter-status--live">Live</span>
+            </div>
+
+            <h2 class="chapter-title">Just Don't Blunder</h2>
+            <p class="chapter-tagline">Stop hanging pieces in real games.</p>
+            <p class="chapter-desc">
+              Most chess games aren't decided by grandmaster theory—they're decided by a single hanging piece. Just Don't Blunder marks every blunder in crimson and every save in emerald, letting you drill real positions or scan your own Chess.com and Lichess games with zero sign-up wall.
+            </p>
+
+            <dl class="chapter-facts">
+              <div class="chapter-fact">
+                <dt>Access</dt>
+                <dd>Free to play, learn, and drill with no account required</dd>
+              </div>
+              <div class="chapter-fact">
+                <dt>Modes</dt>
+                <dd>6 game modes (Play, Pick, Threat Check, Streak, 60s Rush, Bots) &amp; 14 lessons</dd>
+              </div>
+              <div class="chapter-fact">
+                <dt>Your Games</dt>
+                <dd>Scan Chess.com, Lichess, or paste PGN to drill your own mistakes</dd>
+              </div>
+            </dl>
+
+            <div class="chapter-actions">
+              <a
+                id="jdb-launch-cta"
+                href="https://justdontblunder.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-primary"
+              >
+                <span>Open Just Don't Blunder</span>
+                <svg class="btn-arrow btn-arrow-up-right" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.75M11.5 4.5V10.25" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </a>
+              <span class="chapter-domain">justdontblunder.com</span>
+            </div>
+          </div>
+
+          <!-- Interactive Mini Blunder-Check Board -->
+          <div class="chapter-stage reveal reveal-delay-1">
+            <article id="jdb-stage" class="stage-shell jdb-stage" aria-label="Interactive Just Don't Blunder chess preview">
+              <div class="stage-chrome">
+                <div class="stage-chrome-left">
+                  <span class="stage-indicator" aria-hidden="true"></span>
+                  <span>INTERACTIVE DRILL · WHITE TO MOVE</span>
+                </div>
+                <span class="jdb-streak" aria-live="polite">Streak <strong id="jdb-streak-count">0</strong></span>
+              </div>
+
+              <div class="jdb-body">
+                <div class="jdb-board-wrap">
+                  <div id="jdb-board" class="jdb-board" role="grid" aria-label="Interactive chess board"></div>
+                  <svg id="jdb-arrows" class="jdb-arrows" viewBox="0 0 800 800" aria-hidden="true"></svg>
+                </div>
+
+                <div class="jdb-panel">
+                  <div class="jdb-puzzle-tabs" role="tablist" aria-label="Choose chess drill">
+                    <button id="jdb-tab-0" class="jdb-tab is-active" type="button" role="tab" aria-selected="true" data-puzzle-index="0">01 Hanging</button>
+                    <button id="jdb-tab-1" class="jdb-tab" type="button" role="tab" aria-selected="false" data-puzzle-index="1">02 Back Rank</button>
+                    <button id="jdb-tab-2" class="jdb-tab" type="button" role="tab" aria-selected="false" data-puzzle-index="2">03 Fork Trap</button>
+                  </div>
+
+                  <div>
+                    <h3 id="jdb-prompt-title" class="jdb-prompt-title">Something is hanging.</h3>
+                    <p id="jdb-prompt-sub" class="jdb-prompt-sub">One move hangs material immediately. Pick the safe move—or click its square on the board.</p>
+                  </div>
+
+                  <div class="jdb-moves">
+                    <button id="jdb-move-a" class="jdb-move-btn" type="button">
+                      <span class="jdb-move-badge">Option A</span>
+                      <span id="jdb-move-a-san" class="jdb-move-san">Nf3</span>
+                    </button>
+                    <button id="jdb-move-b" class="jdb-move-btn" type="button">
+                      <span class="jdb-move-badge">Option B</span>
+                      <span id="jdb-move-b-san" class="jdb-move-san">Bb5</span>
+                    </button>
+                  </div>
+
+                  <div id="jdb-feedback" class="jdb-feedback" aria-live="polite">
+                    <span class="jdb-feedback-head">Choose A or B to test the position</span>
+                    <span>Blunders are marked in red with the punishment; safe moves pass in green.</span>
+                  </div>
+
+                  <div class="jdb-controls">
+                    <button id="jdb-reset-btn" class="jdb-reset-btn" type="button">Reset board</button>
+                    <button id="jdb-next-btn" class="jdb-next-btn" type="button">Next position →</button>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- CHAPTER 02: Lyria Journal -->
+      <section id="lyria-journal" class="chapter chapter--reversed">
+        <div class="container chapter-grid">
+          <div class="chapter-narrative reveal">
+            <div class="chapter-index-row">
+              <span class="eyebrow">02 / Musical Journal</span>
+              <span class="chapter-status chapter-status--lyria">Live</span>
+            </div>
+
+            <h2 class="chapter-title">Lyria Journal</h2>
+            <p class="chapter-tagline">Your life. Your lyrics.</p>
+            <p class="chapter-desc">
+              Every journal entry carries an emotion words alone can't hold. Write your thoughts in a private, quiet space and watch Lyria compose a one-of-a-kind vocal or instrumental song tailored to the exact moment you captured.
+            </p>
+
+            <dl class="chapter-facts">
+              <div class="chapter-fact">
+                <dt>Experience</dt>
+                <dd>Write your heart → AI crafts your song → Listen back anytime</dd>
+              </div>
+              <div class="chapter-fact">
+                <dt>Sound</dt>
+                <dd>Full tracks with custom lyrics or pure instrumental compositions</dd>
+              </div>
+              <div class="chapter-fact">
+                <dt>Privacy</dt>
+                <dd>Personal and private by design—unique soundtrack every entry</dd>
+              </div>
+            </dl>
+
+            <div class="chapter-actions">
+              <a
+                id="lyria-launch-cta"
+                href="https://lyria-journal.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-primary"
+              >
+                <span>Open Lyria Journal</span>
+                <svg class="btn-arrow btn-arrow-up-right" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.75M11.5 4.5V10.25" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </a>
+              <span class="chapter-domain">lyria-journal.com</span>
+            </div>
+          </div>
+
+          <!-- Interactive Warm Paper Entry-to-Soundtrack Stage -->
+          <div class="chapter-stage reveal reveal-delay-1">
+            <article id="lyria-stage" class="stage-shell lyria-stage" aria-label="Interactive Lyria Journal soundtrack preview">
+              <div class="stage-chrome">
+                <div class="stage-chrome-left">
+                  <span class="stage-indicator" aria-hidden="true"></span>
+                  <span>ENTRY → SOUNDTRACK STUDIO</span>
+                </div>
+                <span id="lyria-style-pill">INDIE ACOUSTIC · 84 BPM</span>
+              </div>
+
+              <div class="lyria-body">
+                <div class="lyria-moods" role="tablist" aria-label="Select sample journal entry">
+                  <button id="lyria-mood-0" class="lyria-mood-btn is-active" type="button" role="tab" aria-selected="true" data-mood-index="0">Late-Night Rain</button>
+                  <button id="lyria-mood-1" class="lyria-mood-btn" type="button" role="tab" aria-selected="false" data-mood-index="1">Golden Hour Drive</button>
+                  <button id="lyria-mood-2" class="lyria-mood-btn" type="button" role="tab" aria-selected="false" data-mood-index="2">Quiet Breakthrough</button>
+                </div>
+
+                <div class="lyria-sheet">
+                  <div class="lyria-card">
+                    <p class="lyria-card-label">Journal Entry</p>
+                    <p id="lyria-journal-text" class="lyria-journal-text"></p>
+                  </div>
+
+                  <div class="lyria-card">
+                    <p class="lyria-card-label">Generated Chorus</p>
+                    <p id="lyria-lyric-lines" class="lyria-lyric-lines"></p>
+                  </div>
+                </div>
+
+                <div class="lyria-player">
+                  <div class="lyria-player-top">
+                    <div class="lyria-play-wrap">
+                      <button
+                        id="lyria-play-btn"
+                        class="lyria-play-btn"
+                        type="button"
+                        aria-label="Play ambient chord preview"
+                        aria-pressed="false"
+                      >
+                        <svg id="lyria-play-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                          <path d="M4.5 3.1L12.8 8L4.5 12.9V3.1Z"/>
+                        </svg>
+                      </button>
+                      <div>
+                        <div id="lyria-track-title" class="lyria-track-title">Porchlight &amp; Glass</div>
+                        <div id="lyria-track-meta" class="lyria-track-meta">Ambient synth chord preview · click to listen</div>
+                      </div>
+                    </div>
+                    <span id="lyria-time" class="lyria-time">0:00 / 0:16</span>
+                  </div>
+
+                  <div class="lyria-wave-wrap">
+                    <canvas id="lyria-wave-canvas" class="lyria-wave-canvas" aria-hidden="true"></canvas>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- CHAPTER 03: Sunday Voice (Coming Soon) -->
+      <section id="sunday-voice" class="chapter">
+        <div class="container chapter-grid">
+          <div class="chapter-narrative reveal">
+            <div class="chapter-index-row">
+              <span class="eyebrow">03 / Vocal Training</span>
+              <span class="chapter-status chapter-status--soon">Coming Soon</span>
+            </div>
+
+            <h2 class="chapter-title">Sunday Voice</h2>
+            <p class="chapter-tagline">Lift your voice with confidence.</p>
+            <p class="chapter-desc">
+              Guided interactive voice training inspired by the best modern singing trainers—crafted specifically for Christians and uplifting, worship-centered music. Warm up your vocal range, lock onto melodies with real-time pitch guidance, and build confidence singing songs that inspire.
+            </p>
+
+            <dl class="chapter-facts">
+              <div class="chapter-fact">
+                <dt>Training</dt>
+                <dd>Real-time pitch lanes, range calibration &amp; daily breath warmups</dd>
+              </div>
+              <div class="chapter-fact">
+                <dt>Music</dt>
+                <dd>Uplifting Christian &amp; worship arrangements for every voice type</dd>
+              </div>
+              <div class="chapter-fact">
+                <dt>Release</dt>
+                <dd>Currently in private development—join early access below</dd>
+              </div>
+            </dl>
+
+            <!-- Early-Access Waitlist Form -->
+            <div id="sunday-waitlist" class="waitlist-box">
+              <label for="sunday-email-input" class="waitlist-label">Notify me when Sunday Voice launches</label>
+              <form id="sunday-waitlist-form" class="waitlist-form" novalidate>
+                <input
+                  id="sunday-email-input"
+                  name="email"
+                  type="email"
+                  inputmode="email"
+                  autocomplete="email"
+                  required
+                  maxlength="254"
+                  class="waitlist-input"
+                  placeholder="you@example.com"
+                  aria-describedby="sunday-waitlist-feedback"
+                >
+                <!-- Hidden anti-spam honeypot -->
+                <input
+                  type="text"
+                  name="website"
+                  tabindex="-1"
+                  autocomplete="off"
+                  class="waitlist-honeypot"
+                  aria-hidden="true"
+                >
+                <button id="sunday-waitlist-submit" type="submit" class="waitlist-submit">
+                  Notify me
+                </button>
+              </form>
+              <p id="sunday-waitlist-feedback" class="waitlist-feedback" role="status" aria-live="polite">
+                No spam—just a single note when early access opens.
+              </p>
+            </div>
+          </div>
+
+          <!-- Interactive Vocal Pitch-Lane Preview Stage -->
+          <div class="chapter-stage reveal reveal-delay-1">
+            <article id="sunday-stage" class="stage-shell sunday-stage" aria-label="Interactive Sunday Voice vocal pitch-lane preview">
+              <div class="stage-chrome">
+                <div class="stage-chrome-left">
+                  <span class="stage-indicator" aria-hidden="true"></span>
+                  <span>VOCAL PITCH LANE · CONCEPT PREVIEW</span>
+                </div>
+                <span id="sunday-range-label">RANGE G3 – E5</span>
+              </div>
+
+              <div class="sunday-body">
+                <div class="sunday-toolbar">
+                  <div class="sunday-presets" role="tablist" aria-label="Choose vocal exercise">
+                    <button id="sunday-preset-0" class="sunday-preset-btn is-active" type="button" role="tab" aria-selected="true" data-preset-index="0">Morning Warmup</button>
+                    <button id="sunday-preset-1" class="sunday-preset-btn" type="button" role="tab" aria-selected="false" data-preset-index="1">Worship Melody</button>
+                    <button id="sunday-preset-2" class="sunday-preset-btn" type="button" role="tab" aria-selected="false" data-preset-index="2">Sunday Harmony</button>
+                  </div>
+                  <div id="sunday-readout" class="sunday-readout" aria-live="polite">
+                    <span id="sunday-note-name">D4</span> · <span id="sunday-tune-state">Ready</span>
+                  </div>
+                </div>
+
+                <div id="sunday-canvas-shell" class="sunday-canvas-shell" aria-label="Interactive vocal pitch canvas. Drag or move vertically to guide the pitch cursor.">
+                  <canvas id="sunday-canvas" class="sunday-canvas"></canvas>
+                </div>
+
+                <div class="sunday-phrase-bar">
+                  <div class="sunday-phrase-copy">
+                    <div id="sunday-phrase-lyric" class="sunday-phrase-lyric">"Every morning brings a new song to sing."</div>
+                    <div id="sunday-phrase-hint" class="sunday-phrase-hint">Move vertically over the staff to steer your pitch—or play the guided demo</div>
+                  </div>
+                  <button id="sunday-demo-btn" class="sunday-demo-btn" type="button" aria-pressed="false">
+                    <svg id="sunday-demo-icon" width="13" height="13" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                      <path d="M4.2 3L13 8L4.2 13V3Z"/>
+                    </svg>
+                    <span id="sunday-demo-label">Sing demo</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Studio Ethos Section -->
+    <section id="ethos" class="ethos">
+      <div class="container ethos-grid">
+        <div class="ethos-lead-col reveal">
+          <p class="eyebrow">04 / Studio Ethos</p>
+          <h2 class="ethos-heading">
+            Small studio. <span class="display-italic">Unreasonable care.</span>
+          </h2>
+          <p class="ethos-intro">
+            Tyson Software builds independent web apps designed to be opened every day—lightweight, focused, and crafted down to the millisecond.
+          </p>
+        </div>
+
+        <ol class="ethos-list">
+          <li class="ethos-item reveal">
+            <span class="ethos-num">01</span>
+            <div>
+              <h3 class="ethos-item-title">Zero-friction first</h3>
+              <p class="ethos-item-desc">
+                Open the link and feel the craft immediately. Whether you're testing a chess position, scoring a memory, or warming up your voice, nothing gets between you and the moment.
+              </p>
+            </div>
+          </li>
+
+          <li class="ethos-item reveal reveal-delay-1">
+            <span class="ethos-num">02</span>
+            <div>
+              <h3 class="ethos-item-title">Singular purpose</h3>
+              <p class="ethos-item-desc">
+                No sprawling feature checklists or noisy dashboards. Each app solves one meaningful human problem remarkably well—and strips away everything that doesn't serve it.
+              </p>
+            </div>
+          </li>
+
+          <li class="ethos-item reveal reveal-delay-2">
+            <span class="ethos-num">03</span>
+            <div>
+              <h3 class="ethos-item-title">Built like physical instruments</h3>
+              <p class="ethos-item-desc">
+                Instant page loads, legible typography, tactile responsiveness, and motion that guides rather than distracts—software that respects your attention.
+              </p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <!-- Architectural Footer -->
+  <footer id="contact" class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="#top" class="brand-link">
+            <svg class="brand-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <rect width="64" height="64" rx="14" fill="#13151B"/>
+              <rect x="1.5" y="1.5" width="61" height="61" rx="12.5" stroke="#F4F2EC" stroke-opacity="0.16" stroke-width="1.5"/>
+              <path d="M16 19H48V25.5H35.5V47H28.5V25.5H16V19Z" fill="#F4F2EC"/>
+              <circle cx="44.5" cy="43.5" r="3.5" fill="#E2AC6B"/>
+            </svg>
+            <span>Tyson Software</span>
+          </a>
+          <p class="footer-tagline">
+            Independent software studio by Tyson Williams. Designing focused tools for sharper play, creative journaling, and uplifting music.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="footer-col-title">Apps</h3>
+          <ul class="footer-links">
+            <li>
+              <a href="https://justdontblunder.com" target="_blank" rel="noopener noreferrer" class="footer-link">
+                Just Don't Blunder ↗
+              </a>
+            </li>
+            <li>
+              <a href="https://lyria-journal.com" target="_blank" rel="noopener noreferrer" class="footer-link">
+                Lyria Journal ↗
+              </a>
+            </li>
+            <li>
+              <a href="#sunday-voice" class="footer-link">
+                Sunday Voice (Coming Soon)
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col-title">Contact</h3>
+          <ul class="footer-links">
+            <li>
+              <a id="footer-email-link" href="mailto:tyson@tyson.software" class="footer-link">
+                tyson@tyson.software
+              </a>
+            </li>
+            <li>
+              <a id="footer-github-link" href="https://github.com/tyson-software" target="_blank" rel="noopener noreferrer" class="footer-link">
+                GitHub · @tyson-software ↗
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Tyson Software LLC · Crafted by Tyson Williams</span>
+        <span>tyson.software</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modular Vanilla JS -->
+  <script type="module" src="/scripts/main.js"></script>
+</body>
+</html>

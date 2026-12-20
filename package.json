@@ -1,0 +1,15 @@
+{
+  "name": "tysonsoftware",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Tyson Software — Independent Software Studio Showcase",
+  "scripts": {
+    "dev": "node dev-server.mjs",
+    "test": "node --test tests/waitlist.test.mjs",
+    "check": "node --check scripts/main.js && node --check scripts/chess-preview.js && node --check scripts/lyria-preview.js && node --check scripts/sunday-preview.js && node --check api/waitlist.js"
+  },
+  "dependencies": {
+    "@vercel/functions": "^3.9.0"
+  }
+}

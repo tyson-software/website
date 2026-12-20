@@ -1,2 +1,60 @@
-# tysonsoftware
-Tyson Software's Showcase Website
+# Tyson Software
+
+The official studio showcase website for **Tyson Software** (`https://tyson.software`) by Tyson Williams—featuring interactive previews for three focused web apps:
+
+- **[Just Don't Blunder](https://justdontblunder.com)** — Free chess blunder-prevention trainer with interactive puzzles and zero sign-up friction.
+- **[Lyria Journal](https://lyria-journal.com)** — AI musical journal that turns personal entries into custom vocal or instrumental songs.
+- **Sunday Voice** *(Coming Soon)* — Interactive vocal pitch training built for Christians and uplifting worship music, with an early-access waitlist powered by a lightweight Vercel serverless endpoint.
+
+## Stack & Structure
+
+Pure HTML, Vanilla CSS, and Vanilla ES Modules—zero frontend framework bloat—paired with a single Node.js Vercel Serverless Function (`api/waitlist.js`):
+
+```text
+tysonsoftware/
+├── index.html                  # Semantic markup, SEO & Open Graph tags, JSON-LD
+├── styles/
+│   ├── tokens.css              # Dark Editorial Craft Studio palette & per-app accent worlds
+│   ├── base.css                # Reset, film-grain texture, typography & scroll reveals
+│   ├── components.css          # Header, hero, directory rail, chapters, ethos, waitlist & footer
+│   └── previews.css            # Interactive stages for JDB, Lyria Journal, and Sunday Voice
+├── scripts/
+│   ├── main.js                 # Navigation, mobile drawer, hero spotlight & reveals
+│   ├── chess-preview.js        # Hand-verified interactive chess blunder trainer (3 puzzles)
+│   ├── lyria-preview.js        # Mood switcher, Canvas 2D waveform & Web Audio chord preview
+│   └── sunday-preview.js       # Interactive vocal pitch-lane canvas & waitlist form
+├── api/
+│   └── waitlist.js             # Vercel Node.js Function (validation, honeypot, Custom Metrics)
+├── assets/
+│   ├── favicon.svg             # Geometric Tyson Software monogram
+│   └── og-image.png            # 1200×630 Open Graph preview artwork
+├── tests/
+│   └── waitlist.test.mjs       # Automated unit & HTTP integration tests
+├── dev-server.mjs              # Local static + /api/waitlist preview server
+└── vercel.json                 # Clean URLs, Fluid Compute, caching & security headers
+```
+
+## Local Development & Tests
+
+```bash
+npm install
+npm run dev       # Serves site + /api/waitlist at http://localhost:3000
+npm run check     # Syntax-checks all client and API ES modules
+npm test          # Runs waitlist unit + HTTP integration tests
+```
+
+## Deploying to Vercel & Configuring Waitlist Storage
+
+Deploy directly to Vercel from this repository (`vercel --prod` or via Vercel Git integration). `api/waitlist.js` works immediately out of the box (logging structured JSON signup events to Vercel Runtime Logs), and automatically persists signups when you configure any of these optional environment variables in Vercel Project Settings:
+
+| Option | Environment Variables | Behavior |
+| :--- | :--- | :--- |
+| **Resend** | `RESEND_API_KEY` *(plus optional `RESEND_AUDIENCE_ID`, `WAITLIST_NOTIFY_EMAIL`, `RESEND_FROM_EMAIL`)* | Adds contact to a Resend Audience or emails `tyson@tyson.software` on each signup |
+| **Supabase** | `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` *(optional `SUPABASE_WAITLIST_TABLE`, default `waitlist_signups`)* | Inserts `{ email, app, source, created_at }` via Supabase REST API |
+| **Webhook** | `WAITLIST_WEBHOOK_URL` | POSTs JSON `{ event, app, email, source, timestamp }` to Slack, Discord, Zapier, Make, or n8n |
+
+### Vercel Custom Metrics
+
+`api/waitlist.js` emits two Custom Metrics via `@vercel/functions`:
+- `waitlist.signup` (counter, tagged with `outcome`, `app`, `sink`)
+- `waitlist.duration_ms` (latency in ms, tagged with `outcome`, `sink`)
