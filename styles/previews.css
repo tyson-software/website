@@ -1,0 +1,721 @@
+/* ==========================================================================
+   Bespoke Interactive Preview Stages
+   01: Just Don't Blunder  |  02: Lyria Journal  |  03: Sunday Voice
+   ========================================================================== */
+
+.stage-shell {
+  position: relative;
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--hairline);
+  box-shadow: var(--specular-top), var(--shadow-stage);
+  overflow: hidden;
+}
+
+.stage-chrome {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.9rem 1.25rem;
+  border-bottom: 1px solid var(--hairline);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+}
+
+.stage-chrome-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-width: 0;
+}
+
+.stage-indicator {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   01 — Just Don't Blunder Interactive Chess Stage
+   ========================================================================== */
+.jdb-stage {
+  background: var(--jdb-bg);
+}
+
+.jdb-stage .stage-indicator {
+  background: var(--jdb-emerald);
+}
+
+.jdb-streak {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: var(--radius-pill);
+  background: var(--jdb-surface);
+  border: 1px solid var(--hairline);
+  color: var(--ink-secondary);
+}
+
+.jdb-streak strong {
+  color: var(--jdb-emerald);
+}
+
+.jdb-body {
+  padding: 1.35rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  gap: 1.35rem;
+  align-items: center;
+}
+
+.jdb-board-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 18px 38px -18px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(255, 255, 255, 0.08);
+  user-select: none;
+}
+
+.jdb-board {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  grid-template-rows: repeat(8, 1fr);
+  width: 100%;
+  height: 100%;
+}
+
+.jdb-square {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  cursor: default;
+  transition: filter var(--dur-fast) var(--ease-tactile);
+}
+
+.jdb-square--light {
+  background-color: var(--jdb-board-light);
+}
+
+.jdb-square--dark {
+  background-color: var(--jdb-board-dark);
+}
+
+.jdb-square.is-clickable {
+  cursor: pointer;
+}
+
+.jdb-square.is-clickable:hover {
+  filter: brightness(1.07);
+}
+
+.jdb-square.is-origin::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(251, 191, 36, 0.38);
+  pointer-events: none;
+}
+
+.jdb-square.is-target-hint::before {
+  content: '';
+  position: absolute;
+  width: 30%;
+  height: 30%;
+  border-radius: 50%;
+  background: rgba(15, 23, 42, 0.24);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.jdb-square.is-safe::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(52, 211, 117, 0.48);
+  pointer-events: none;
+}
+
+.jdb-square.is-blunder::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(239, 68, 68, 0.52);
+  pointer-events: none;
+}
+
+.jdb-coord {
+  position: absolute;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 600;
+  line-height: 1;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.jdb-coord--rank {
+  top: 3px;
+  left: 3px;
+}
+
+.jdb-coord--file {
+  bottom: 3px;
+  right: 3px;
+}
+
+.jdb-square--light .jdb-coord {
+  color: #58763e;
+}
+
+.jdb-square--dark .jdb-coord {
+  color: #f4edd9;
+}
+
+.jdb-piece {
+  position: relative;
+  z-index: 3;
+  width: 82%;
+  height: 82%;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.32));
+  transition: transform 240ms var(--ease-out-expo);
+}
+
+.jdb-arrows {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.jdb-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+}
+
+.jdb-puzzle-tabs {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.jdb-tab {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  padding: 0.3rem 0.58rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--hairline);
+  color: var(--ink-muted);
+  background: transparent;
+  transition: all var(--dur-fast) var(--ease-tactile);
+}
+
+.jdb-tab:hover {
+  color: var(--ink-primary);
+  border-color: var(--hairline-strong);
+}
+
+.jdb-tab.is-active {
+  color: var(--jdb-amber);
+  background: var(--jdb-amber-soft);
+  border-color: hsla(43, 96%, 56%, 0.32);
+}
+
+.jdb-prompt-title {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink-primary);
+}
+
+.jdb-prompt-sub {
+  margin-top: 0.25rem;
+  font-size: var(--text-sm);
+  color: var(--ink-secondary);
+  line-height: 1.5;
+}
+
+.jdb-moves {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+/* Tactile 3D-bevel move buttons echoing justdontblunder.com */
+.jdb-move-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.15rem;
+  padding: 0.78rem 0.9rem;
+  border-radius: 10px;
+  background: var(--jdb-surface);
+  border: 1px solid var(--hairline-strong);
+  border-bottom-width: 3px;
+  border-bottom-color: rgba(255, 255, 255, 0.18);
+  text-align: left;
+  transition:
+    transform var(--dur-fast) var(--ease-tactile),
+    background-color var(--dur-fast) var(--ease-tactile),
+    border-color var(--dur-fast) var(--ease-tactile);
+}
+
+.jdb-move-btn:hover {
+  transform: translateY(-1px);
+  background: hsl(225 15% 14%);
+}
+
+.jdb-move-btn:active {
+  transform: translateY(1px);
+}
+
+.jdb-move-btn.is-correct {
+  background: var(--jdb-emerald-soft);
+  border-color: hsla(145, 65%, 52%, 0.48);
+  border-bottom-color: var(--jdb-emerald);
+}
+
+.jdb-move-btn.is-blunder {
+  background: var(--jdb-crimson-soft);
+  border-color: hsla(0, 82%, 62%, 0.5);
+  border-bottom-color: var(--jdb-crimson);
+}
+
+.jdb-move-badge {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.jdb-move-san {
+  font-family: var(--font-mono);
+  font-size: 1.02rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.jdb-feedback {
+  min-height: 76px;
+  padding: 0.85rem 0.95rem;
+  border-radius: 10px;
+  background: hsla(225, 16%, 13%, 0.72);
+  border: 1px solid var(--hairline);
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: var(--ink-secondary);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.35rem;
+}
+
+.jdb-feedback.is-safe {
+  background: hsla(145, 65%, 52%, 0.1);
+  border-color: hsla(145, 65%, 52%, 0.28);
+  color: hsl(145 55% 86%);
+}
+
+.jdb-feedback.is-blunder {
+  background: hsla(0, 82%, 62%, 0.1);
+  border-color: hsla(0, 82%, 62%, 0.3);
+  color: hsl(0 82% 88%);
+}
+
+.jdb-feedback-head {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.88rem;
+}
+
+.jdb-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.jdb-next-btn {
+  padding: 0.58rem 0.95rem;
+  border-radius: 8px;
+  background: var(--jdb-emerald);
+  color: #051b0e;
+  font-size: 0.8rem;
+  font-weight: 700;
+  border-bottom: 2px solid var(--jdb-emerald-dark);
+  transition: transform var(--dur-fast) var(--ease-tactile), filter var(--dur-fast);
+}
+
+.jdb-next-btn:hover {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+}
+
+.jdb-reset-btn {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+  transition: color var(--dur-fast);
+}
+
+.jdb-reset-btn:hover {
+  color: var(--ink-primary);
+}
+
+/* ==========================================================================
+   02 — Lyria Journal Warm Literary Paper Stage
+   ========================================================================== */
+.lyria-stage {
+  background: var(--lyria-paper);
+  color: var(--lyria-ink);
+  border-color: hsla(36, 42%, 96%, 0.16);
+}
+
+.lyria-stage .stage-chrome {
+  border-bottom-color: var(--lyria-border);
+  color: var(--lyria-ink-muted);
+  background: hsla(38, 50%, 99%, 0.65);
+}
+
+.lyria-stage .stage-indicator {
+  background: var(--lyria-sunset);
+}
+
+.lyria-body {
+  padding: 1.5rem;
+  display: grid;
+  gap: 1.2rem;
+}
+
+.lyria-moods {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.lyria-mood-btn {
+  padding: 0.42rem 0.85rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--lyria-border);
+  background: hsla(0, 0%, 100%, 0.6);
+  color: var(--lyria-ink-secondary);
+  font-size: 0.8rem;
+  font-weight: 500;
+  transition: all var(--dur-fast) var(--ease-tactile);
+}
+
+.lyria-mood-btn:hover {
+  border-color: hsla(24, 88%, 54%, 0.45);
+  color: var(--lyria-ink);
+}
+
+.lyria-mood-btn.is-active {
+  background: var(--lyria-ink);
+  color: var(--lyria-paper);
+  border-color: var(--lyria-ink);
+}
+
+.lyria-sheet {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1rem;
+}
+
+.lyria-card {
+  background: var(--lyria-paper-card);
+  border: 1px solid var(--lyria-border);
+  border-radius: 14px;
+  padding: 1.15rem 1.2rem;
+  box-shadow: 0 10px 26px -20px rgba(48, 32, 16, 0.22);
+}
+
+.lyria-card-label {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--lyria-ink-muted);
+  margin-bottom: 0.65rem;
+}
+
+.lyria-journal-text {
+  font-family: var(--font-serif);
+  font-size: 0.94rem;
+  line-height: 1.65;
+  color: var(--lyria-ink-secondary);
+}
+
+.lyria-lyric-lines {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.98rem;
+  line-height: 1.68;
+  color: var(--lyria-ink);
+  white-space: pre-line;
+}
+
+.lyria-player {
+  background: var(--lyria-paper-card);
+  border: 1px solid var(--lyria-border);
+  border-radius: 14px;
+  padding: 1rem 1.15rem;
+  display: grid;
+  gap: 0.85rem;
+}
+
+.lyria-player-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.lyria-play-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  min-width: 0;
+}
+
+.lyria-play-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--lyria-sunset), var(--lyria-rose));
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 10px 22px -10px hsla(24, 88%, 45%, 0.55);
+  transition: transform var(--dur-fast) var(--ease-tactile), filter var(--dur-fast);
+}
+
+.lyria-play-btn:hover {
+  transform: scale(1.04);
+  filter: brightness(1.05);
+}
+
+.lyria-track-title {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--lyria-ink);
+  line-height: 1.2;
+}
+
+.lyria-track-meta {
+  margin-top: 0.15rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--lyria-ink-muted);
+}
+
+.lyria-time {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--lyria-ink-muted);
+  flex-shrink: 0;
+}
+
+.lyria-wave-wrap {
+  position: relative;
+  height: 64px;
+  width: 100%;
+  border-radius: 10px;
+  background: hsl(34 36% 94%);
+  overflow: hidden;
+}
+
+.lyria-wave-canvas {
+  width: 100%;
+  height: 100%;
+}
+
+/* ==========================================================================
+   03 — Sunday Voice Interactive Vocal Pitch-Lane Stage
+   ========================================================================== */
+.sunday-stage {
+  background: var(--sunday-bg);
+}
+
+.sunday-stage .stage-indicator {
+  background: var(--sunday-gold);
+}
+
+.sunday-body {
+  padding: 1.35rem;
+  display: grid;
+  gap: 1.1rem;
+}
+
+.sunday-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.sunday-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.sunday-preset-btn {
+  padding: 0.38rem 0.75rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--hairline);
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--ink-secondary);
+  background: transparent;
+  transition: all var(--dur-fast) var(--ease-tactile);
+}
+
+.sunday-preset-btn:hover {
+  color: var(--ink-primary);
+  border-color: var(--hairline-strong);
+}
+
+.sunday-preset-btn.is-active {
+  background: var(--sunday-gold-soft);
+  color: var(--sunday-gold-bright);
+  border-color: hsla(34, 68%, 65%, 0.36);
+}
+
+.sunday-readout {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  padding: 0.28rem 0.65rem;
+  border-radius: var(--radius-pill);
+  background: var(--sunday-surface);
+  border: 1px solid var(--hairline);
+  color: var(--ink-secondary);
+}
+
+.sunday-readout.is-in-tune {
+  color: var(--sunday-in-tune);
+  background: var(--sunday-in-tune-soft);
+  border-color: hsla(154, 54%, 58%, 0.3);
+}
+
+.sunday-canvas-shell {
+  position: relative;
+  height: 230px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, hsl(28 16% 9.5%), hsl(28 15% 6.8%));
+  border: 1px solid var(--hairline);
+  overflow: hidden;
+  cursor: ns-resize;
+  touch-action: none;
+}
+
+.sunday-canvas {
+  width: 100%;
+  height: 100%;
+}
+
+.sunday-phrase-bar {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem 1.05rem;
+  border-radius: 12px;
+  background: var(--sunday-surface);
+  border: 1px solid var(--hairline);
+}
+
+.sunday-phrase-copy {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.sunday-phrase-lyric {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.96rem;
+  color: var(--ink-primary);
+}
+
+.sunday-phrase-hint {
+  margin-top: 0.15rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--ink-muted);
+}
+
+.sunday-demo-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.56rem 0.95rem;
+  border-radius: var(--radius-pill);
+  background: var(--sunday-gold);
+  color: hsl(28 32% 10%);
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: transform var(--dur-fast) var(--ease-tactile), background-color var(--dur-fast);
+}
+
+.sunday-demo-btn:hover {
+  background: var(--sunday-gold-bright);
+  transform: translateY(-1px);
+}
+
+#sunday-range-label,
+#lyria-style-pill {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* ---------- Preview Responsive Adjustments ---------- */
+@media (max-width: 680px) {
+  .stage-chrome {
+    flex-wrap: wrap;
+    row-gap: 0.4rem;
+  }
+
+  .jdb-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .jdb-board-wrap {
+    max-width: 340px;
+    margin-inline: auto;
+  }
+
+  .lyria-sheet {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sunday-canvas-shell {
+    height: 205px;
+  }
+
+  .sunday-phrase-bar {
+    flex-wrap: wrap;
+  }
+}

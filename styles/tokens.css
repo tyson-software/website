@@ -1,0 +1,102 @@
+/* ==========================================================================
+   Tyson Software — Design System Tokens
+   Dark Editorial Craft Studio
+   ========================================================================== */
+
+:root {
+  /* Core studio palette (warm obsidian & archival ivory, zero purple cast) */
+  --bg-canvas: hsl(225 14% 5%);
+  --bg-surface: hsl(225 13% 8.5%);
+  --bg-surface-hover: hsl(225 12% 11%);
+  --bg-elevated: hsl(225 12% 13%);
+  --bg-header-scrolled: hsla(225, 14%, 5%, 0.84);
+
+  /* Ink & typography colors */
+  --ink-primary: hsl(42 24% 94%);
+  --ink-secondary: hsl(40 8% 68%);
+  --ink-muted: hsl(40 6% 49%);
+  --ink-inverse: hsl(225 16% 7%);
+
+  /* Architectural hairlines & specular edges */
+  --hairline: hsla(42, 24%, 94%, 0.085);
+  --hairline-strong: hsla(42, 24%, 94%, 0.16);
+  --specular-top: inset 0 1px 0 hsla(42, 24%, 94%, 0.08);
+  --shadow-stage: 0 28px 64px -24px rgba(0, 0, 0, 0.72), 0 8px 24px -10px rgba(0, 0, 0, 0.48);
+  --shadow-card: 0 14px 36px -18px rgba(0, 0, 0, 0.62);
+
+  /* Studio accent (warm champagne brass) */
+  --studio-accent: hsl(36 52% 68%);
+  --studio-accent-soft: hsla(36, 52%, 68%, 0.14);
+
+  /* Dynamic hero ambient spotlight (shifts subtly on app-rail hover) */
+  --hero-glow: hsla(36, 48%, 64%, 0.09);
+
+  /* App 01 — Just Don't Blunder */
+  --jdb-bg: hsl(226 16% 7.5%);
+  --jdb-surface: hsl(225 15% 11%);
+  --jdb-emerald: hsl(145 65% 52%);
+  --jdb-emerald-dark: hsl(145 68% 35%);
+  --jdb-emerald-soft: hsla(145, 65%, 52%, 0.14);
+  --jdb-crimson: hsl(0 82% 62%);
+  --jdb-crimson-soft: hsla(0, 82%, 62%, 0.15);
+  --jdb-amber: hsl(43 96% 56%);
+  --jdb-amber-soft: hsla(43, 96%, 56%, 0.15);
+  --jdb-board-light: #f4edd9;
+  --jdb-board-dark: #58763e;
+
+  /* App 02 — Lyria Journal (luminous warm literary paper framed in dark studio) */
+  --lyria-paper: hsl(36 42% 96%);
+  --lyria-paper-card: hsl(38 50% 99%);
+  --lyria-ink: hsl(240 12% 11%);
+  --lyria-ink-secondary: hsl(24 9% 40%);
+  --lyria-ink-muted: hsl(24 7% 55%);
+  --lyria-border: hsla(26, 20%, 18%, 0.1);
+  --lyria-sunset: hsl(24 88% 54%);
+  --lyria-sunset-soft: hsla(24, 88%, 54%, 0.14);
+  --lyria-rose: hsl(346 68% 55%);
+
+  /* App 03 — Sunday Voice (burnished sanctuary gold & acoustic charcoal) */
+  --sunday-bg: hsl(28 15% 7%);
+  --sunday-surface: hsl(28 14% 10.5%);
+  --sunday-gold: hsl(34 68% 65%);
+  --sunday-gold-bright: hsl(38 84% 76%);
+  --sunday-gold-soft: hsla(34, 68%, 65%, 0.14);
+  --sunday-in-tune: hsl(154 54% 58%);
+  --sunday-in-tune-soft: hsla(154, 54%, 58%, 0.16);
+
+  /* Typography */
+  --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Lora', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Fluid Type Scale */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: clamp(1.25rem, 1.8vw, 1.5rem);
+  --text-2xl: clamp(1.75rem, 3.2vw, 2.5rem);
+  --text-3xl: clamp(2.1rem, 4.2vw, 3.25rem);
+  --text-hero: clamp(2.75rem, 6.2vw, 5.15rem);
+
+  /* Spacing & Layout */
+  --container-max: 1220px;
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+  --header-height: 68px;
+  --section-pad: clamp(4.5rem, 8.5vw, 7.5rem);
+
+  /* Radii */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+  --radius-pill: 999px;
+
+  /* Motion */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-tactile: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 180ms;
+  --dur-med: 320ms;
+  --dur-slow: 620ms;
+}
