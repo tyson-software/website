@@ -56,25 +56,48 @@ function initHeaderAndNav() {
   }
 
   // Highlight active section in desktop nav
-  if ('IntersectionObserver' in window && navLinks.length > 0) {
-    const sections = ['work', 'sunday-voice', 'ethos', 'contact']
+  if (navLinks.length > 0) {
+    const sections = ['top', 'just-dont-blunder', 'lyria-journal', 'sunday-voice', 'ethos', 'contact']
       .map((id) => document.getElementById(id))
       .filter(Boolean);
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          const activeId = entry.target.id;
-          navLinks.forEach((link) => {
-            link.classList.toggle('is-active', link.dataset.navTarget === activeId);
-          });
-        });
-      },
-      { rootMargin: '-35% 0px -55% 0px' }
-    );
+    const setActiveNav = (activeId) => {
+      navLinks.forEach((link) => {
+        link.classList.toggle('is-active', link.dataset.navTarget === activeId);
+      });
+    };
 
-    sections.forEach((section) => observer.observe(section));
+    let rafId = 0;
+    const updateActiveNav = () => {
+      rafId = 0;
+      if (window.scrollY < 100) {
+        setActiveNav('');
+        return;
+      }
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40) {
+        setActiveNav('contact');
+        return;
+      }
+
+      const threshold = window.innerHeight * 0.38;
+      let activeId = '';
+      for (const section of sections) {
+        if (section.getBoundingClientRect().top <= threshold) {
+          activeId = section.id;
+        }
+      }
+      setActiveNav(activeId);
+    };
+
+    const scheduleNavUpdate = () => {
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(updateActiveNav);
+      }
+    };
+
+    updateActiveNav();
+    window.addEventListener('scroll', scheduleNavUpdate, { passive: true });
+    window.addEventListener('resize', scheduleNavUpdate, { passive: true });
   }
 }
 
