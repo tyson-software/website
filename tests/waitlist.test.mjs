@@ -101,9 +101,10 @@ test('dev-server serves index.html, brand assets, and POST /api/waitlist with 20
     assert.equal(home.status, 200);
     assert.match(home.headers.get('content-type') || '', /text\/html/);
     const html = await home.text();
-    assert.match(html, /data-nav-target="just-dont-blunder">Just Don't Blunder<\/a>/);
-    assert.match(html, /data-nav-target="lyria-journal">Lyria<\/a>/);
-    assert.match(html, /data-nav-target="sunday-voice">Sunday Voice<\/a>/);
+    assert.match(
+      html,
+      /data-nav-target="lyria-journal">Lyria<\/a>[\s\S]*data-nav-target="just-dont-blunder">Just Don't Blunder<\/a>[\s\S]*data-nav-target="sunday-voice">Sunday Voice<\/a>[\s\S]*data-nav-target="contact">Contact<\/a>[\s\S]*class="nav-cta">Early Access<\/a>/
+    );
     assert.match(html, /Exceptional care\./);
     assert.doesNotMatch(html, /Unreasonable care\./);
 
