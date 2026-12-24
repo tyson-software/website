@@ -103,13 +103,21 @@ test('dev-server serves index.html, brand assets, and POST /api/waitlist with 20
     const html = await home.text();
     assert.match(
       html,
-      /data-nav-target="lyria-journal">Lyria<\/a>[\s\S]*data-nav-target="sunday-voice">Sunday Voice<\/a>[\s\S]*data-nav-target="just-dont-blunder">Just Don't Blunder<\/a>[\s\S]*data-nav-target="contact">Contact<\/a>[\s\S]*href="https:\/\/sundayvoice\.app"[^>]*class="nav-cta">Try Sunday Voice ↗<\/a>/
+      /<nav class="site-nav"[^>]*>\s*<a href="#lyria-journal" class="nav-link" data-nav-target="lyria-journal">Lyria<\/a>\s*<a href="#sunday-voice" class="nav-link" data-nav-target="sunday-voice">Sunday Voice<\/a>\s*<a href="#just-dont-blunder" class="nav-link" data-nav-target="just-dont-blunder">Just Don't Blunder<\/a>\s*<a href="#contact" class="nav-link" data-nav-target="contact">Contact<\/a>\s*<\/nav>/
     );
     assert.match(
       html,
-      /id="work"[\s\S]*id="lyria-journal"[\s\S]*01 \/ Musical Journal[\s\S]*id="sunday-voice"[\s\S]*02 \/ Vocal Training[\s\S]*Live · Alpha[\s\S]*href="https:\/\/sundayvoice\.app"[\s\S]*id="just-dont-blunder"[\s\S]*03 \/ Chess Trainer/
+      /id="work"[\s\S]*id="lyria-journal"[\s\S]*01 \/ Musical Journal[\s\S]*id="lyria-stage"[\s\S]*id="sunday-voice"[\s\S]*02 \/ Vocal Training[\s\S]*chapter-status--sunday">Live<\/span>[\s\S]*href="https:\/\/sundayvoice\.app"[\s\S]*id="sunday-stage"[\s\S]*id="just-dont-blunder"[\s\S]*03 \/ Chess Trainer[\s\S]*id="jdb-stage"/
     );
-    assert.doesNotMatch(html, /Coming Soon/i);
+    assert.match(
+      html,
+      /id="grok-bot"[\s\S]*05 \/ Studio Operations[\s\S]*Grok Bot[\s\S]*Business &amp; Billing Infrastructure[\s\S]*Launch &amp; Release Ops[\s\S]*Strategy &amp; Growth/
+    );
+    assert.doesNotMatch(html, /\balpha\b/i);
+    assert.doesNotMatch(html, /coming soon/i);
+    assert.doesNotMatch(html, /get updates/i);
+    assert.doesNotMatch(html, /waitlist/i);
+    assert.doesNotMatch(html, /<form\b/i);
     assert.match(html, /Exceptional care\./);
     assert.doesNotMatch(html, /Unreasonable care\./);
 
