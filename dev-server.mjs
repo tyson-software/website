@@ -81,7 +81,13 @@ export function createDevServer({ quiet = false } = {}) {
         return;
       }
 
-      const cleanPath = decodeURIComponent(url.pathname === '/' ? '/index.html' : url.pathname);
+      const requestPath =
+        url.pathname === '/'
+          ? '/index.html'
+          : url.pathname === '/favicon.ico'
+            ? '/assets/favicon.ico'
+            : url.pathname;
+      const cleanPath = decodeURIComponent(requestPath);
       const resolved = path.resolve(__dirname, `.${cleanPath}`);
       if (resolved !== __dirname && !resolved.startsWith(`${__dirname}${path.sep}`)) {
         res.writeHead(403, { 'Content-Type': 'text/plain; charset=utf-8' });

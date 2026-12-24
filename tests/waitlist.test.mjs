@@ -121,17 +121,28 @@ test('dev-server serves index.html, brand assets, and POST /api/waitlist with 20
     assert.match(html, /Exceptional care\./);
     assert.doesNotMatch(html, /Unreasonable care\./);
 
+    assert.match(html, /property="og:image" content="https:\/\/tyson\.software\/assets\/og-1200x630\.png"/);
+    assert.match(html, /name="twitter:image" content="https:\/\/tyson\.software\/assets\/og-1200x630\.png"/);
+    assert.match(html, /\/assets\/mark-transparent\.svg/);
+    assert.match(html, /\/assets\/apps\/lyria-journal\/icon\.svg/);
+    assert.match(html, /\/assets\/apps\/sunday-voice\/icon\.svg/);
+    assert.match(html, /\/assets\/apps\/just-dont-blunder\/icon-512\.png/);
+    assert.doesNotMatch(html, /og-image\.png|favicon\.svg|favicon-32x32\.png|tyson-software-(bolt|logo)/);
+
     const expectedAssets = [
-      ['/assets/favicon.svg', /image\/svg\+xml/],
-      ['/assets/favicon-32x32.png', /image\/png/],
+      ['/favicon.ico', /image\/x-icon/],
+      ['/assets/favicon.ico', /image\/x-icon/],
+      ['/assets/favicon-32.png', /image\/png/],
+      ['/assets/icon.svg', /image\/svg\+xml/],
       ['/assets/apple-touch-icon.png', /image\/png/],
-      ['/assets/tyson-software-logo-transparent.png', /image\/png/],
-      ['/assets/tyson-software-logo-dark-320x132.png', /image\/png/],
-      ['/assets/tyson-software-logo-dark-1280x528.png', /image\/png/],
-      ['/assets/tyson-software-bolt-dark-512.png', /image\/png/],
-      ['/assets/tyson-software-bolt-dark-1024.png', /image\/png/],
-      ['/assets/og-image.png', /image\/png/],
+      ['/assets/icon-192.png', /image\/png/],
+      ['/assets/icon-512.png', /image\/png/],
+      ['/assets/mark-transparent.svg', /image\/svg\+xml/],
+      ['/assets/og-1200x630.png', /image\/png/],
       ['/assets/site.webmanifest', /application\/manifest\+json/],
+      ['/assets/apps/lyria-journal/icon.svg', /image\/svg\+xml/],
+      ['/assets/apps/sunday-voice/icon.svg', /image\/svg\+xml/],
+      ['/assets/apps/just-dont-blunder/icon-512.png', /image\/png/],
     ];
 
     for (const [assetPath, mimeRegex] of expectedAssets) {

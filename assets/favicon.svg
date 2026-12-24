@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect width="64" height="64" rx="14" fill="#111318"/>
-  <rect x="1.25" y="1.25" width="61.5" height="61.5" rx="12.75" stroke="#F4F2EC" stroke-opacity="0.12" stroke-width="1.5"/>
-  <!-- Tyson Software T-Bolt mark -->
-  <polygon points="15,10.88 51.13,10.88 48.94,19 37.75,19 20.69,37.88 25.81,19 12.81,19" fill="#FFB000"/>
-  <polygon points="37.75,19 35.31,30.19 44.13,30.19 24.44,53.06 28.5,37.88 20.69,37.88" fill="#F2F2F2"/>
-</svg>
