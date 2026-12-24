@@ -57,7 +57,7 @@ function initHeaderAndNav() {
 
   // Highlight active section in desktop nav
   if (navLinks.length > 0) {
-    const sections = ['top', 'lyria-journal', 'sunday-voice', 'just-dont-blunder', 'ethos', 'contact']
+    const sections = ['top', 'lyria-journal', 'sunday-voice', 'just-dont-blunder', 'ethos', 'grok-bot', 'contact']
       .map((id) => document.getElementById(id))
       .filter(Boolean);
 

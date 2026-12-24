@@ -1,6 +1,6 @@
 /**
- * Sunday Voice — Interactive Vocal Pitch-Lane Preview & Early-Access Waitlist
- * Inspired by interactive vocal trainers like Simply Sing, crafted for uplifting Christian music.
+ * Sunday Voice — Interactive Vocal Pitch-Highway Preview
+ * Inspired by interactive vocal trainers, crafted for uplifting Christian music.
  */
 
 const NOTE_SCALE = [
@@ -82,8 +82,6 @@ export function initSundayPreview() {
   const demoIcon = document.getElementById('sunday-demo-icon');
   const demoLabel = document.getElementById('sunday-demo-label');
   const presetBtns = Array.from(document.querySelectorAll('.sunday-preset-btn'));
-
-  initWaitlistForm();
 
   if (!canvas || !canvasShell) return;
   const ctx = canvas.getContext('2d');
@@ -445,58 +443,4 @@ export function initSundayPreview() {
   resizeCanvas();
   selectPreset(0);
   requestAnimationFrame(tick);
-}
-
-function initWaitlistForm() {
-  const form = document.getElementById('sunday-waitlist-form');
-  const input = document.getElementById('sunday-email-input');
-  const submitBtn = document.getElementById('sunday-waitlist-submit');
-  const feedback = document.getElementById('sunday-waitlist-feedback');
-
-  if (!form || !input || !submitBtn || !feedback) return;
-
-  const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-
-  function setFeedback(message, type = '') {
-    feedback.textContent = message;
-    feedback.className = `waitlist-feedback${type ? ` is-${type}` : ''}`;
-  }
-
-  form.addEventListener('submit', async (event) => {
-    event.preventDefault();
-    const email = input.value.trim();
-    const honeypot = form.querySelector('input[name="website"]')?.value || '';
-
-    if (!email || !emailPattern.test(email)) {
-      setFeedback('Please enter a valid email address so we can notify you.', 'error');
-      input.focus();
-      return;
-    }
-
-    submitBtn.disabled = true;
-    const originalLabel = submitBtn.textContent;
-    submitBtn.textContent = 'Joining…';
-    setFeedback('Saving your spot on the Sunday Voice updates list…');
-
-    try {
-      const res = await fetch('/api/waitlist', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, app: 'sunday-voice', website: honeypot }),
-      });
-
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok || !data.ok) {
-        throw new Error(data.error || 'Unable to save your signup right now. Please try again.');
-      }
-
-      input.value = '';
-      setFeedback(data.message || "You're on the Sunday Voice updates list.", 'success');
-    } catch (err) {
-      setFeedback(err.message || 'Something went wrong. Please email tyson@tyson.software directly.', 'error');
-    } finally {
-      submitBtn.disabled = false;
-      submitBtn.textContent = originalLabel;
-    }
-  });
 }

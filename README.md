@@ -3,12 +3,14 @@
 The official studio showcase website for **Tyson Software** (`https://tyson.software`) by Tyson Williams—featuring interactive previews for three focused web apps:
 
 - **[Lyria Journal](https://lyria-journal.com)** — AI musical journal that turns personal entries into custom vocal or instrumental songs.
-- **[Sunday Voice](https://sundayvoice.app)** *(Live Alpha)* — Interactive vocal training crafted for uplifting music, with a 3-step voice check, live Pitch Highway, and custom songs tailored to your natural key, paired with a lightweight Vercel updates endpoint.
+- **[Sunday Voice](https://sundayvoice.app)** — Interactive vocal training crafted for uplifting music, with a 3-step voice check, live Pitch Highway, and custom songs tailored to your natural key.
 - **[Just Don't Blunder](https://justdontblunder.com)** — Free chess blunder-prevention trainer with interactive puzzles and zero sign-up friction.
+
+The showcase also includes a compact **Studio Operations** section highlighting how Tyson Software uses **Grok Bot** behind the scenes to run business/billing infrastructure, release operations, and strategy/growth.
 
 ## Stack & Structure
 
-Pure HTML, Vanilla CSS, and Vanilla ES Modules—zero frontend framework bloat—paired with a single Node.js Vercel Serverless Function (`api/waitlist.js`):
+Pure HTML, Vanilla CSS, and Vanilla ES Modules—zero frontend framework bloat—paired with a reusable Node.js Vercel Serverless Function (`api/waitlist.js`, kept ready for future app launches):
 
 ```text
 tysonsoftware/
@@ -16,15 +18,15 @@ tysonsoftware/
 ├── styles/
 │   ├── tokens.css              # Dark Editorial Craft Studio palette & per-app accent worlds
 │   ├── base.css                # Reset, film-grain texture, typography & scroll reveals
-│   ├── components.css          # Header, hero, directory rail, chapters, ethos, waitlist & footer
-│   └── previews.css            # Interactive stages for JDB, Lyria Journal, and Sunday Voice
+│   ├── components.css          # Header, hero, directory rail, chapters, ethos, studio ops & footer
+│   └── previews.css            # Interactive stages for Lyria Journal, Sunday Voice, and JDB
 ├── scripts/
 │   ├── main.js                 # Navigation, mobile drawer, hero spotlight & reveals
 │   ├── chess-preview.js        # Hand-verified interactive chess blunder trainer (3 puzzles)
 │   ├── lyria-preview.js        # Mood switcher, Canvas 2D waveform & Web Audio chord preview
-│   └── sunday-preview.js       # Interactive vocal pitch-lane canvas & waitlist form
+│   └── sunday-preview.js       # Interactive vocal Pitch Highway canvas & guided demo
 ├── api/
-│   └── waitlist.js             # Vercel Node.js Function (validation, honeypot, Custom Metrics)
+│   └── waitlist.js             # Reusable Vercel Node.js Function for future app waitlists
 ├── assets/
 │   ├── favicon.svg                               # Vector Tyson Software T-bolt icon
 │   ├── favicon-32x32.png                         # 32×32 PNG favicon fallback
