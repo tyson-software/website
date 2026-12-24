@@ -2,9 +2,9 @@
 
 The official studio showcase website for **Tyson Software** (`https://tyson.software`) by Tyson Williams—featuring interactive previews for three focused web apps:
 
-- **[Just Don't Blunder](https://justdontblunder.com)** — Free chess blunder-prevention trainer with interactive puzzles and zero sign-up friction.
 - **[Lyria Journal](https://lyria-journal.com)** — AI musical journal that turns personal entries into custom vocal or instrumental songs.
-- **Sunday Voice** *(Coming Soon)* — Interactive vocal pitch training built for Christians and uplifting worship music, with an early-access waitlist powered by a lightweight Vercel serverless endpoint.
+- **[Sunday Voice](https://sundayvoice.app)** *(Live Alpha)* — Interactive vocal training crafted for uplifting music, with a 3-step voice check, live Pitch Highway, and custom songs tailored to your natural key, paired with a lightweight Vercel updates endpoint.
+- **[Just Don't Blunder](https://justdontblunder.com)** — Free chess blunder-prevention trainer with interactive puzzles and zero sign-up friction.
 
 ## Stack & Structure
 

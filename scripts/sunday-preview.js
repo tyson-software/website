@@ -476,7 +476,7 @@ function initWaitlistForm() {
     submitBtn.disabled = true;
     const originalLabel = submitBtn.textContent;
     submitBtn.textContent = 'Joining…';
-    setFeedback('Saving your spot on the Sunday Voice list…');
+    setFeedback('Saving your spot on the Sunday Voice updates list…');
 
     try {
       const res = await fetch('/api/waitlist', {
@@ -491,7 +491,7 @@ function initWaitlistForm() {
       }
 
       input.value = '';
-      setFeedback(data.message || "You're on the Sunday Voice early-access list.", 'success');
+      setFeedback(data.message || "You're on the Sunday Voice updates list.", 'success');
     } catch (err) {
       setFeedback(err.message || 'Something went wrong. Please email tyson@tyson.software directly.', 'error');
     } finally {

@@ -103,8 +103,13 @@ test('dev-server serves index.html, brand assets, and POST /api/waitlist with 20
     const html = await home.text();
     assert.match(
       html,
-      /data-nav-target="lyria-journal">Lyria<\/a>[\s\S]*data-nav-target="just-dont-blunder">Just Don't Blunder<\/a>[\s\S]*data-nav-target="sunday-voice">Sunday Voice<\/a>[\s\S]*data-nav-target="contact">Contact<\/a>[\s\S]*class="nav-cta">Early Access<\/a>/
+      /data-nav-target="lyria-journal">Lyria<\/a>[\s\S]*data-nav-target="sunday-voice">Sunday Voice<\/a>[\s\S]*data-nav-target="just-dont-blunder">Just Don't Blunder<\/a>[\s\S]*data-nav-target="contact">Contact<\/a>[\s\S]*href="https:\/\/sundayvoice\.app"[^>]*class="nav-cta">Try Sunday Voice ↗<\/a>/
     );
+    assert.match(
+      html,
+      /id="work"[\s\S]*id="lyria-journal"[\s\S]*01 \/ Musical Journal[\s\S]*id="sunday-voice"[\s\S]*02 \/ Vocal Training[\s\S]*Live · Alpha[\s\S]*href="https:\/\/sundayvoice\.app"[\s\S]*id="just-dont-blunder"[\s\S]*03 \/ Chess Trainer/
+    );
+    assert.doesNotMatch(html, /Coming Soon/i);
     assert.match(html, /Exceptional care\./);
     assert.doesNotMatch(html, /Unreasonable care\./);
 
