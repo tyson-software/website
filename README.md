@@ -28,16 +28,19 @@ tysonsoftware/
 ├── api/
 │   └── waitlist.js             # Reusable Vercel Node.js Function for future app waitlists
 ├── assets/
-│   ├── favicon.svg                               # Vector Tyson Software T-bolt icon
-│   ├── favicon-32x32.png                         # 32×32 PNG favicon fallback
-│   ├── apple-touch-icon.png                      # 180×180 iOS home screen icon
-│   ├── site.webmanifest                          # Web app manifest referencing bolt icons
-│   ├── tyson-software-logo-transparent.png       # Cropped transparent header/footer lockup
-│   ├── tyson-software-logo-dark-320x132.png      # Official horizontal dark logo (1x)
-│   ├── tyson-software-logo-dark-1280x528.png     # Official horizontal dark logo (4x)
-│   ├── tyson-software-bolt-dark-512.png          # Official square T-bolt mark (512px)
-│   ├── tyson-software-bolt-dark-1024.png         # Official square T-bolt mark (1024px)
-│   └── og-image.png                              # 1200×630 Open Graph preview artwork
+│   ├── favicon.ico                       # Multi-size Tyson Software ICO favicon
+│   ├── favicon-32.png                    # 32×32 PNG favicon
+│   ├── icon.svg                          # Vector Tyson Software T-bolt app icon
+│   ├── apple-touch-icon.png              # 180×180 iOS home screen icon
+│   ├── icon-192.png                      # 192×192 PWA icon
+│   ├── icon-512.png                      # 512×512 PWA & JSON-LD organization icon
+│   ├── mark-transparent.svg              # Transparent T-bolt mark for header & footer
+│   ├── og-1200x630.png                   # 1200×630 Open Graph & Twitter share image
+│   ├── site.webmanifest                  # Web app manifest referencing 192 & 512 icons
+│   └── apps/
+│       ├── lyria-journal/icon.svg        # Lyria Journal app icon
+│       ├── sunday-voice/icon.svg         # Sunday Voice app icon
+│       └── just-dont-blunder/icon-512.png # Just Don't Blunder app icon
 ├── tests/
 │   └── waitlist.test.mjs       # Automated unit & HTTP integration tests
 ├── dev-server.mjs              # Local static + /api/waitlist preview server
