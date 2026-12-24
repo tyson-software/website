@@ -147,7 +147,7 @@ export async function POST(request) {
       outcome = 'honeypot';
       return jsonResponse({
         ok: true,
-        message: "You're on the Sunday Voice early-access list.",
+        message: "You're on the Sunday Voice updates list.",
       });
     }
 
@@ -188,7 +188,7 @@ export async function POST(request) {
     outcome = 'success';
     return jsonResponse({
       ok: true,
-      message: "You're on the Sunday Voice list—we'll send a single note when early access opens.",
+      message: "You're on the Sunday Voice updates list—we'll share notes as new songs and features ship.",
     });
   } catch (err) {
     outcome = 'upstream_error';

@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Tyson Software — Independent Apps Crafted with Precision</title>
-  <meta name="description" content="Tyson Software is an independent software studio by Tyson Williams crafting focused web apps: Just Don't Blunder, Lyria Journal, and Sunday Voice (coming soon).">
+  <meta name="description" content="Tyson Software is an independent software studio by Tyson Williams crafting focused web apps: Lyria Journal, Sunday Voice (live alpha), and Just Don't Blunder.">
   <meta name="theme-color" content="#0B0C0F">
   <link rel="canonical" href="https://tyson.software/">
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
@@ -18,13 +18,13 @@
   <meta property="og:url" content="https://tyson.software/">
   <meta property="og:site_name" content="Tyson Software">
   <meta property="og:title" content="Tyson Software — Independent Apps Crafted with Precision">
-  <meta property="og:description" content="Explore Just Don't Blunder, Lyria Journal, and Sunday Voice (coming soon) — focused software built with quiet obsession.">
+  <meta property="og:description" content="Explore Lyria Journal, Sunday Voice (live alpha), and Just Don't Blunder — focused software built with quiet obsession.">
   <meta property="og:image" content="https://tyson.software/assets/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Tyson Software — Independent Apps Crafted with Precision">
-  <meta name="twitter:description" content="Explore Just Don't Blunder, Lyria Journal, and Sunday Voice (coming soon).">
+  <meta name="twitter:description" content="Explore Lyria Journal, Sunday Voice (live alpha), and Just Don't Blunder.">
   <meta name="twitter:image" content="https://tyson.software/assets/og-image.png">
 
   <!-- Typography -->
@@ -64,13 +64,6 @@
       "makesOffer": [
         {
           "@type": "SoftwareApplication",
-          "name": "Just Don't Blunder",
-          "url": "https://justdontblunder.com",
-          "applicationCategory": "GameApplication",
-          "operatingSystem": "Web"
-        },
-        {
-          "@type": "SoftwareApplication",
           "name": "Lyria Journal",
           "url": "https://lyria-journal.com",
           "applicationCategory": "LifestyleApplication",
@@ -79,7 +72,15 @@
         {
           "@type": "SoftwareApplication",
           "name": "Sunday Voice",
+          "url": "https://sundayvoice.app",
           "applicationCategory": "MusicApplication",
+          "operatingSystem": "Web"
+        },
+        {
+          "@type": "SoftwareApplication",
+          "name": "Just Don't Blunder",
+          "url": "https://justdontblunder.com",
+          "applicationCategory": "GameApplication",
           "operatingSystem": "Web"
         }
       ]
@@ -106,10 +107,10 @@
 
       <nav class="site-nav" aria-label="Primary navigation">
         <a href="#lyria-journal" class="nav-link" data-nav-target="lyria-journal">Lyria</a>
-        <a href="#just-dont-blunder" class="nav-link" data-nav-target="just-dont-blunder">Just Don't Blunder</a>
         <a href="#sunday-voice" class="nav-link" data-nav-target="sunday-voice">Sunday Voice</a>
+        <a href="#just-dont-blunder" class="nav-link" data-nav-target="just-dont-blunder">Just Don't Blunder</a>
         <a href="#contact" class="nav-link" data-nav-target="contact">Contact</a>
-        <a href="#sunday-waitlist" class="nav-cta">Early Access</a>
+        <a href="https://sundayvoice.app" target="_blank" rel="noopener noreferrer" class="nav-cta">Try Sunday Voice ↗</a>
       </nav>
 
       <button
@@ -131,9 +132,9 @@
   <div id="mobile-backdrop" class="mobile-backdrop" aria-hidden="true"></div>
   <nav id="mobile-drawer" class="mobile-drawer" aria-label="Mobile navigation" aria-hidden="true">
     <div class="mobile-drawer-links">
-      <a href="#just-dont-blunder" class="mobile-drawer-link"><span>Just Don't Blunder</span><span class="mono">01</span></a>
-      <a href="#lyria-journal" class="mobile-drawer-link"><span>Lyria Journal</span><span class="mono">02</span></a>
-      <a href="#sunday-voice" class="mobile-drawer-link"><span>Sunday Voice</span><span class="mono">03</span></a>
+      <a href="#lyria-journal" class="mobile-drawer-link"><span>Lyria Journal</span><span class="mono">01</span></a>
+      <a href="#sunday-voice" class="mobile-drawer-link"><span>Sunday Voice</span><span class="mono">02</span></a>
+      <a href="#just-dont-blunder" class="mobile-drawer-link"><span>Just Don't Blunder</span><span class="mono">03</span></a>
       <a href="#ethos" class="mobile-drawer-link"><span>Studio Ethos</span><span class="mono">04</span></a>
       <a href="#contact" class="mobile-drawer-link"><span>Contact</span><span class="mono">↗</span></a>
     </div>
@@ -149,7 +150,7 @@
             Software crafted with <span class="display-italic">quiet obsession.</span>
           </h1>
           <p class="hero-lead">
-            Small, focused web apps built for sharper play, musical storytelling, and confident singing—engineered for zero bloat and instant delight.
+            Small, focused web apps built for musical storytelling, confident singing, and sharper play—engineered for zero bloat and instant delight.
           </p>
           <div class="hero-actions">
             <a id="hero-explore-cta" href="#work" class="btn btn-primary">
@@ -158,10 +159,16 @@
                 <path d="M8 3.25V12.75M8 12.75L4 8.75M8 12.75L12 8.75" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
             </a>
-            <a id="hero-sunday-cta" href="#sunday-waitlist" class="btn btn-ghost">
-              <span>Sunday Voice early access</span>
-              <svg class="btn-arrow btn-arrow-right" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                <path d="M3.25 8H12.75M12.75 8L8.75 4M12.75 8L8.75 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <a
+              id="hero-sunday-cta"
+              href="https://sundayvoice.app"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-ghost"
+            >
+              <span>Try Sunday Voice Alpha</span>
+              <svg class="btn-arrow btn-arrow-up-right" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.75M11.5 4.5V10.25" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
             </a>
           </div>
@@ -174,20 +181,8 @@
             <span class="app-rail-hint">Hover to preview</span>
           </div>
 
-          <a href="#just-dont-blunder" class="app-rail-item" data-spotlight-target="jdb">
-            <span class="app-rail-num">01</span>
-            <div class="app-rail-meta">
-              <div class="app-rail-title">
-                <span class="app-rail-swatch app-rail-swatch--jdb" aria-hidden="true"></span>
-                <span>Just Don't Blunder</span>
-              </div>
-              <p class="app-rail-sub">Chess blunder trainer · zero account</p>
-            </div>
-            <span class="app-rail-status">Live →</span>
-          </a>
-
           <a href="#lyria-journal" class="app-rail-item" data-spotlight-target="lyria">
-            <span class="app-rail-num">02</span>
+            <span class="app-rail-num">01</span>
             <div class="app-rail-meta">
               <div class="app-rail-title">
                 <span class="app-rail-swatch app-rail-swatch--lyria" aria-hidden="true"></span>
@@ -199,15 +194,27 @@
           </a>
 
           <a href="#sunday-voice" class="app-rail-item" data-spotlight-target="sunday">
-            <span class="app-rail-num">03</span>
+            <span class="app-rail-num">02</span>
             <div class="app-rail-meta">
               <div class="app-rail-title">
                 <span class="app-rail-swatch app-rail-swatch--sunday" aria-hidden="true"></span>
                 <span>Sunday Voice</span>
               </div>
-              <p class="app-rail-sub">Christian vocal training on uplifting music</p>
+              <p class="app-rail-sub">Sing uplifting songs in your natural key</p>
             </div>
-            <span class="app-rail-status">Soon →</span>
+            <span class="app-rail-status">Alpha →</span>
+          </a>
+
+          <a href="#just-dont-blunder" class="app-rail-item" data-spotlight-target="jdb">
+            <span class="app-rail-num">03</span>
+            <div class="app-rail-meta">
+              <div class="app-rail-title">
+                <span class="app-rail-swatch app-rail-swatch--jdb" aria-hidden="true"></span>
+                <span>Just Don't Blunder</span>
+              </div>
+              <p class="app-rail-sub">Chess blunder trainer · zero account</p>
+            </div>
+            <span class="app-rail-status">Live →</span>
           </a>
         </aside>
       </div>
@@ -215,115 +222,12 @@
 
     <!-- Work Chapters -->
     <div id="work">
-      <!-- CHAPTER 01: Just Don't Blunder -->
-      <section id="just-dont-blunder" class="chapter">
+      <!-- CHAPTER 01: Lyria Journal -->
+      <section id="lyria-journal" class="chapter">
         <div class="container chapter-grid">
           <div class="chapter-narrative reveal">
             <div class="chapter-index-row">
-              <span class="eyebrow">01 / Chess Trainer</span>
-              <span class="chapter-status chapter-status--live">Live</span>
-            </div>
-
-            <h2 class="chapter-title">Just Don't Blunder</h2>
-            <p class="chapter-tagline">Stop hanging pieces in real games.</p>
-            <p class="chapter-desc">
-              Most chess games aren't decided by grandmaster theory—they're decided by a single hanging piece. Just Don't Blunder marks every blunder in crimson and every save in emerald, letting you drill real positions or scan your own Chess.com and Lichess games with zero sign-up wall.
-            </p>
-
-            <dl class="chapter-facts">
-              <div class="chapter-fact">
-                <dt>Access</dt>
-                <dd>Free to play, learn, and drill with no account required</dd>
-              </div>
-              <div class="chapter-fact">
-                <dt>Modes</dt>
-                <dd>6 game modes (Play, Pick, Threat Check, Streak, 60s Rush, Bots) &amp; 14 lessons</dd>
-              </div>
-              <div class="chapter-fact">
-                <dt>Your Games</dt>
-                <dd>Scan Chess.com, Lichess, or paste PGN to drill your own mistakes</dd>
-              </div>
-            </dl>
-
-            <div class="chapter-actions">
-              <a
-                id="jdb-launch-cta"
-                href="https://justdontblunder.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn btn-primary"
-              >
-                <span>Open Just Don't Blunder</span>
-                <svg class="btn-arrow btn-arrow-up-right" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                  <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.75M11.5 4.5V10.25" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-              </a>
-              <span class="chapter-domain">justdontblunder.com</span>
-            </div>
-          </div>
-
-          <!-- Interactive Mini Blunder-Check Board -->
-          <div class="chapter-stage reveal reveal-delay-1">
-            <article id="jdb-stage" class="stage-shell jdb-stage" aria-label="Interactive Just Don't Blunder chess preview">
-              <div class="stage-chrome">
-                <div class="stage-chrome-left">
-                  <span class="stage-indicator" aria-hidden="true"></span>
-                  <span>INTERACTIVE DRILL · WHITE TO MOVE</span>
-                </div>
-                <span class="jdb-streak" aria-live="polite">Streak <strong id="jdb-streak-count">0</strong></span>
-              </div>
-
-              <div class="jdb-body">
-                <div class="jdb-board-wrap">
-                  <div id="jdb-board" class="jdb-board" role="grid" aria-label="Interactive chess board"></div>
-                  <svg id="jdb-arrows" class="jdb-arrows" viewBox="0 0 800 800" aria-hidden="true"></svg>
-                </div>
-
-                <div class="jdb-panel">
-                  <div class="jdb-puzzle-tabs" role="tablist" aria-label="Choose chess drill">
-                    <button id="jdb-tab-0" class="jdb-tab is-active" type="button" role="tab" aria-selected="true" data-puzzle-index="0">01 Hanging</button>
-                    <button id="jdb-tab-1" class="jdb-tab" type="button" role="tab" aria-selected="false" data-puzzle-index="1">02 Back Rank</button>
-                    <button id="jdb-tab-2" class="jdb-tab" type="button" role="tab" aria-selected="false" data-puzzle-index="2">03 Fork Trap</button>
-                  </div>
-
-                  <div>
-                    <h3 id="jdb-prompt-title" class="jdb-prompt-title">Something is hanging.</h3>
-                    <p id="jdb-prompt-sub" class="jdb-prompt-sub">One move hangs material immediately. Pick the safe move—or click its square on the board.</p>
-                  </div>
-
-                  <div class="jdb-moves">
-                    <button id="jdb-move-a" class="jdb-move-btn" type="button">
-                      <span class="jdb-move-badge">Option A</span>
-                      <span id="jdb-move-a-san" class="jdb-move-san">Nf3</span>
-                    </button>
-                    <button id="jdb-move-b" class="jdb-move-btn" type="button">
-                      <span class="jdb-move-badge">Option B</span>
-                      <span id="jdb-move-b-san" class="jdb-move-san">Bb5</span>
-                    </button>
-                  </div>
-
-                  <div id="jdb-feedback" class="jdb-feedback" aria-live="polite">
-                    <span class="jdb-feedback-head">Choose A or B to test the position</span>
-                    <span>Blunders are marked in red with the punishment; safe moves pass in green.</span>
-                  </div>
-
-                  <div class="jdb-controls">
-                    <button id="jdb-reset-btn" class="jdb-reset-btn" type="button">Reset board</button>
-                    <button id="jdb-next-btn" class="jdb-next-btn" type="button">Next position →</button>
-                  </div>
-                </div>
-              </div>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <!-- CHAPTER 02: Lyria Journal -->
-      <section id="lyria-journal" class="chapter chapter--reversed">
-        <div class="container chapter-grid">
-          <div class="chapter-narrative reveal">
-            <div class="chapter-index-row">
-              <span class="eyebrow">02 / Musical Journal</span>
+              <span class="eyebrow">01 / Musical Journal</span>
               <span class="chapter-status chapter-status--lyria">Live</span>
             </div>
 
@@ -427,39 +331,55 @@
         </div>
       </section>
 
-      <!-- CHAPTER 03: Sunday Voice (Coming Soon) -->
-      <section id="sunday-voice" class="chapter">
+      <!-- CHAPTER 02: Sunday Voice (Live Alpha) -->
+      <section id="sunday-voice" class="chapter chapter--reversed">
         <div class="container chapter-grid">
           <div class="chapter-narrative reveal">
             <div class="chapter-index-row">
-              <span class="eyebrow">03 / Vocal Training</span>
-              <span class="chapter-status chapter-status--soon">Coming Soon</span>
+              <span class="eyebrow">02 / Vocal Training</span>
+              <span class="chapter-status chapter-status--alpha">Live · Alpha</span>
             </div>
 
             <h2 class="chapter-title">Sunday Voice</h2>
-            <p class="chapter-tagline">Lift your voice with confidence.</p>
+            <p class="chapter-tagline">Sing uplifting songs in your natural key.</p>
             <p class="chapter-desc">
-              Guided interactive voice training inspired by the best modern singing trainers—crafted specifically for Christians and uplifting, worship-centered music. Warm up your vocal range, lock onto melodies with real-time pitch guidance, and build confidence singing songs that inspire.
+              Guided interactive vocal training crafted for uplifting, worship-centered music. Run a quick 3-step voice check so every song adapts automatically to your natural range, follow the live Pitch Highway with encouraging phrase coaching, or create custom uplifting songs tailored to your voice.
             </p>
 
             <dl class="chapter-facts">
               <div class="chapter-fact">
+                <dt>Voice Check</dt>
+                <dd>3-step gentle range check—every song adapts to your natural key</dd>
+              </div>
+              <div class="chapter-fact">
                 <dt>Training</dt>
-                <dd>Real-time pitch lanes, range calibration &amp; daily breath warmups</dd>
+                <dd>Live Pitch Highway with Hear It, Guided &amp; Solo modes plus 5 warmups</dd>
               </div>
               <div class="chapter-fact">
-                <dt>Music</dt>
-                <dd>Uplifting Christian &amp; worship arrangements for every voice type</dd>
-              </div>
-              <div class="chapter-fact">
-                <dt>Release</dt>
-                <dd>Currently in private development—join early access below</dd>
+                <dt>Alpha Access</dt>
+                <dd>Free starter library (8 songs) &amp; custom uplifting song creation—no paywall to start</dd>
               </div>
             </dl>
 
-            <!-- Early-Access Waitlist Form -->
+            <div class="chapter-actions">
+              <a
+                id="sunday-launch-cta"
+                href="https://sundayvoice.app"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-primary"
+              >
+                <span>Open Sunday Voice</span>
+                <svg class="btn-arrow btn-arrow-up-right" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.75M11.5 4.5V10.25" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </a>
+              <span class="chapter-domain">sundayvoice.app</span>
+            </div>
+
+            <!-- Alpha Updates Signup Form -->
             <div id="sunday-waitlist" class="waitlist-box">
-              <label for="sunday-email-input" class="waitlist-label">Notify me when Sunday Voice launches</label>
+              <label for="sunday-email-input" class="waitlist-label">Get Sunday Voice alpha updates</label>
               <form id="sunday-waitlist-form" class="waitlist-form" novalidate>
                 <input
                   id="sunday-email-input"
@@ -483,22 +403,22 @@
                   aria-hidden="true"
                 >
                 <button id="sunday-waitlist-submit" type="submit" class="waitlist-submit">
-                  Notify me
+                  Get updates
                 </button>
               </form>
               <p id="sunday-waitlist-feedback" class="waitlist-feedback" role="status" aria-live="polite">
-                No spam—just a single note when early access opens.
+                No spam—occasional notes as new songs and features ship.
               </p>
             </div>
           </div>
 
-          <!-- Interactive Vocal Pitch-Lane Preview Stage -->
+          <!-- Interactive Vocal Pitch-Highway Preview Stage -->
           <div class="chapter-stage reveal reveal-delay-1">
             <article id="sunday-stage" class="stage-shell sunday-stage" aria-label="Interactive Sunday Voice vocal pitch-lane preview">
               <div class="stage-chrome">
                 <div class="stage-chrome-left">
                   <span class="stage-indicator" aria-hidden="true"></span>
-                  <span>VOCAL PITCH LANE · CONCEPT PREVIEW</span>
+                  <span>LIVE PITCH HIGHWAY · INTERACTIVE PREVIEW</span>
                 </div>
                 <span id="sunday-range-label">RANGE G3 – E5</span>
               </div>
@@ -536,6 +456,109 @@
           </div>
         </div>
       </section>
+
+      <!-- CHAPTER 03: Just Don't Blunder -->
+      <section id="just-dont-blunder" class="chapter">
+        <div class="container chapter-grid">
+          <div class="chapter-narrative reveal">
+            <div class="chapter-index-row">
+              <span class="eyebrow">03 / Chess Trainer</span>
+              <span class="chapter-status chapter-status--live">Live</span>
+            </div>
+
+            <h2 class="chapter-title">Just Don't Blunder</h2>
+            <p class="chapter-tagline">Stop hanging pieces in real games.</p>
+            <p class="chapter-desc">
+              Most chess games aren't decided by grandmaster theory—they're decided by a single hanging piece. Just Don't Blunder marks every blunder in crimson and every save in emerald, letting you drill real positions or scan your own Chess.com and Lichess games with zero sign-up wall.
+            </p>
+
+            <dl class="chapter-facts">
+              <div class="chapter-fact">
+                <dt>Access</dt>
+                <dd>Free to play, learn, and drill with no account required</dd>
+              </div>
+              <div class="chapter-fact">
+                <dt>Modes</dt>
+                <dd>6 game modes (Play, Pick, Threat Check, Streak, 60s Rush, Bots) &amp; 14 lessons</dd>
+              </div>
+              <div class="chapter-fact">
+                <dt>Your Games</dt>
+                <dd>Scan Chess.com, Lichess, or paste PGN to drill your own mistakes</dd>
+              </div>
+            </dl>
+
+            <div class="chapter-actions">
+              <a
+                id="jdb-launch-cta"
+                href="https://justdontblunder.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-primary"
+              >
+                <span>Open Just Don't Blunder</span>
+                <svg class="btn-arrow btn-arrow-up-right" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.75M11.5 4.5V10.25" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </a>
+              <span class="chapter-domain">justdontblunder.com</span>
+            </div>
+          </div>
+
+          <!-- Interactive Mini Blunder-Check Board -->
+          <div class="chapter-stage reveal reveal-delay-1">
+            <article id="jdb-stage" class="stage-shell jdb-stage" aria-label="Interactive Just Don't Blunder chess preview">
+              <div class="stage-chrome">
+                <div class="stage-chrome-left">
+                  <span class="stage-indicator" aria-hidden="true"></span>
+                  <span>INTERACTIVE DRILL · WHITE TO MOVE</span>
+                </div>
+                <span class="jdb-streak" aria-live="polite">Streak <strong id="jdb-streak-count">0</strong></span>
+              </div>
+
+              <div class="jdb-body">
+                <div class="jdb-board-wrap">
+                  <div id="jdb-board" class="jdb-board" role="grid" aria-label="Interactive chess board"></div>
+                  <svg id="jdb-arrows" class="jdb-arrows" viewBox="0 0 800 800" aria-hidden="true"></svg>
+                </div>
+
+                <div class="jdb-panel">
+                  <div class="jdb-puzzle-tabs" role="tablist" aria-label="Choose chess drill">
+                    <button id="jdb-tab-0" class="jdb-tab is-active" type="button" role="tab" aria-selected="true" data-puzzle-index="0">01 Hanging</button>
+                    <button id="jdb-tab-1" class="jdb-tab" type="button" role="tab" aria-selected="false" data-puzzle-index="1">02 Back Rank</button>
+                    <button id="jdb-tab-2" class="jdb-tab" type="button" role="tab" aria-selected="false" data-puzzle-index="2">03 Fork Trap</button>
+                  </div>
+
+                  <div>
+                    <h3 id="jdb-prompt-title" class="jdb-prompt-title">Something is hanging.</h3>
+                    <p id="jdb-prompt-sub" class="jdb-prompt-sub">One move hangs material immediately. Pick the safe move—or click its square on the board.</p>
+                  </div>
+
+                  <div class="jdb-moves">
+                    <button id="jdb-move-a" class="jdb-move-btn" type="button">
+                      <span class="jdb-move-badge">Option A</span>
+                      <span id="jdb-move-a-san" class="jdb-move-san">Nf3</span>
+                    </button>
+                    <button id="jdb-move-b" class="jdb-move-btn" type="button">
+                      <span class="jdb-move-badge">Option B</span>
+                      <span id="jdb-move-b-san" class="jdb-move-san">Bb5</span>
+                    </button>
+                  </div>
+
+                  <div id="jdb-feedback" class="jdb-feedback" aria-live="polite">
+                    <span class="jdb-feedback-head">Choose A or B to test the position</span>
+                    <span>Blunders are marked in red with the punishment; safe moves pass in green.</span>
+                  </div>
+
+                  <div class="jdb-controls">
+                    <button id="jdb-reset-btn" class="jdb-reset-btn" type="button">Reset board</button>
+                    <button id="jdb-next-btn" class="jdb-next-btn" type="button">Next position →</button>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
     </div>
 
     <!-- Studio Ethos Section -->
@@ -557,7 +580,7 @@
             <div>
               <h3 class="ethos-item-title">Zero-friction first</h3>
               <p class="ethos-item-desc">
-                Open the link and feel the craft immediately. Whether you're testing a chess position, scoring a memory, or warming up your voice, nothing gets between you and the moment.
+                Open the link and feel the craft immediately. Whether you're scoring a memory, warming up your voice, or testing a chess position, nothing gets between you and the moment.
               </p>
             </div>
           </li>
@@ -603,7 +626,7 @@
             >
           </a>
           <p class="footer-tagline">
-            Independent software studio by Tyson Williams. Designing focused tools for sharper play, creative journaling, and uplifting music.
+            Independent software studio by Tyson Williams. Designing focused tools for creative journaling, uplifting music, and sharper play.
           </p>
         </div>
 
@@ -611,18 +634,18 @@
           <h3 class="footer-col-title">Apps</h3>
           <ul class="footer-links">
             <li>
-              <a href="https://justdontblunder.com" target="_blank" rel="noopener noreferrer" class="footer-link">
-                Just Don't Blunder ↗
-              </a>
-            </li>
-            <li>
               <a href="https://lyria-journal.com" target="_blank" rel="noopener noreferrer" class="footer-link">
                 Lyria Journal ↗
               </a>
             </li>
             <li>
-              <a href="#sunday-voice" class="footer-link">
-                Sunday Voice (Coming Soon)
+              <a href="https://sundayvoice.app" target="_blank" rel="noopener noreferrer" class="footer-link">
+                Sunday Voice (Alpha) ↗
+              </a>
+            </li>
+            <li>
+              <a href="https://justdontblunder.com" target="_blank" rel="noopener noreferrer" class="footer-link">
+                Just Don't Blunder ↗
               </a>
             </li>
           </ul>
