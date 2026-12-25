@@ -122,7 +122,9 @@ test('dev-server serves index.html, brand assets, and POST /api/waitlist with 20
     assert.doesNotMatch(html, /Unreasonable care\./);
 
     assert.match(html, /property="og:image" content="https:\/\/tyson\.software\/assets\/og-1200x630\.png"/);
+    assert.match(html, /name="twitter:site" content="@TysonSoftware"/);
     assert.match(html, /name="twitter:image" content="https:\/\/tyson\.software\/assets\/og-1200x630\.png"/);
+    assert.match(html, /id="footer-x-link" href="https:\/\/x\.com\/TysonSoftware"[^>]*>\s*X · @TysonSoftware ↗\s*<\/a>/);
     assert.match(html, /\/assets\/mark-transparent\.svg/);
     assert.match(html, /\/assets\/apps\/lyria-journal\/icon\.svg/);
     assert.match(html, /\/assets\/apps\/sunday-voice\/icon\.svg/);
