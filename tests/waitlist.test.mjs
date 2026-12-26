@@ -157,6 +157,7 @@ test('dev-server serves index.html, brand assets, and POST /api/waitlist with 20
     const sundaySvg = await sundayIcon.text();
     assert.match(sundaySvg, /M709\.7 625\.5/);
     assert.match(sundaySvg, /M389\.7 634\.5/);
+    assert.match(sundaySvg, /translate\(511\.5 477\.5\) scale\(1\.25\) translate\(-511\.5 -477\.5\)/);
     assert.doesNotMatch(sundaySvg, /M807\.9 707\.0/);
     assert.doesNotMatch(sundaySvg, /M295\.9 713\.0/);
 
