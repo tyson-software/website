@@ -197,6 +197,25 @@ test('dev-server serves index.html, brand assets, and POST /api/waitlist with 20
     assert.match(termsHtml, /support@tyson\.software/);
     assert.match(termsHtml, /og-1200x630\.png/);
 
+    // Verify static crawl metadata (/robots.txt and /sitemap.xml)
+    const robotsRes = await fetch(`${base}/robots.txt`);
+    assert.equal(robotsRes.status, 200);
+    assert.match(robotsRes.headers.get('content-type') || '', /^text\/plain\b/);
+    const robotsTxt = await robotsRes.text();
+    assert.equal(
+      robotsTxt.trim(),
+      'User-agent: *\nAllow: /\nSitemap: https://tyson.software/sitemap.xml'
+    );
+
+    const sitemapRes = await fetch(`${base}/sitemap.xml`);
+    assert.equal(sitemapRes.status, 200);
+    assert.match(sitemapRes.headers.get('content-type') || '', /^application\/xml\b/);
+    const sitemapXml = await sitemapRes.text();
+    assert.match(sitemapXml, /^<\?xml version="1\.0" encoding="UTF-8"\?>/);
+    assert.match(sitemapXml, /<loc>https:\/\/tyson\.software\/<\/loc>/);
+    assert.match(sitemapXml, /<loc>https:\/\/tyson\.software\/privacy<\/loc>/);
+    assert.match(sitemapXml, /<loc>https:\/\/tyson\.software\/terms<\/loc>/);
+
     const sundayIcon = await fetch(`${base}/assets/apps/sunday-voice/icon.svg`);
     const sundaySvg = await sundayIcon.text();
     assert.match(sundaySvg, /M709\.7 625\.5/);
