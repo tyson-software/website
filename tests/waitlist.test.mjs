@@ -141,7 +141,8 @@ test('dev-server serves index.html, brand assets, and POST /api/waitlist with 20
     assert.equal(orgJson.contactPoint?.[0]?.email, 'support@tyson.software');
 
     // Verify footer Contact & Support, Legal, and curated 5 visible social links
-    assert.match(html, /id="footer-email-link" href="mailto:tyson@tyson\.software"/);
+    assert.doesNotMatch(html, /id="footer-email-link"/);
+    assert.doesNotMatch(html, /mailto:tyson@tyson\.software/);
     assert.match(html, /id="footer-support-link" href="mailto:support@tyson\.software"/);
     assert.match(html, /id="footer-privacy-link" href="\/privacy"/);
     assert.match(html, /id="footer-terms-link" href="\/terms"/);
@@ -188,6 +189,8 @@ test('dev-server serves index.html, brand assets, and POST /api/waitlist with 20
     assert.match(privacyHtml, /<h1 class="legal-title">Privacy Policy<\/h1>/);
     assert.match(privacyHtml, /support@tyson\.software/);
     assert.match(privacyHtml, /og-1200x630\.png/);
+    assert.doesNotMatch(privacyHtml, /id="footer-email-link"/);
+    assert.match(privacyHtml, /id="footer-support-link" href="mailto:support@tyson\.software"/);
 
     const termsRes = await fetch(`${base}/terms`);
     assert.equal(termsRes.status, 200);
@@ -196,6 +199,8 @@ test('dev-server serves index.html, brand assets, and POST /api/waitlist with 20
     assert.match(termsHtml, /<h1 class="legal-title">Terms of Service<\/h1>/);
     assert.match(termsHtml, /support@tyson\.software/);
     assert.match(termsHtml, /og-1200x630\.png/);
+    assert.doesNotMatch(termsHtml, /id="footer-email-link"/);
+    assert.match(termsHtml, /id="footer-support-link" href="mailto:support@tyson\.software"/);
 
     // Verify static crawl metadata (/robots.txt and /sitemap.xml)
     const robotsRes = await fetch(`${base}/robots.txt`);
