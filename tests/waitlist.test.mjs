@@ -124,7 +124,34 @@ test('dev-server serves index.html, brand assets, and POST /api/waitlist with 20
     assert.match(html, /property="og:image" content="https:\/\/tyson\.software\/assets\/og-1200x630\.png"/);
     assert.match(html, /name="twitter:site" content="@TysonSoftware"/);
     assert.match(html, /name="twitter:image" content="https:\/\/tyson\.software\/assets\/og-1200x630\.png"/);
-    assert.match(html, /id="footer-x-link" href="https:\/\/x\.com\/TysonSoftware"[^>]*>\s*X · @TysonSoftware ↗\s*<\/a>/);
+
+    // Parse and verify Organization JSON-LD sameAs and support ContactPoint
+    const ldMatch = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+    assert.ok(ldMatch, 'Organization JSON-LD should be present');
+    const orgJson = JSON.parse(ldMatch[1]);
+    assert.deepEqual(orgJson.sameAs, [
+      'https://x.com/TysonSoftware',
+      'https://www.youtube.com/@tysonsoftware',
+      'https://www.instagram.com/tysonsoftware/',
+      'https://www.threads.net/@tysonsoftware',
+      'https://www.facebook.com/tysonsoftware',
+      'https://www.linkedin.com/company/tyson-software',
+      'https://github.com/tyson-software',
+    ]);
+    assert.equal(orgJson.contactPoint?.[0]?.email, 'support@tyson.software');
+
+    // Verify footer Contact & Support, Legal, and curated 5 visible social links
+    assert.match(html, /id="footer-email-link" href="mailto:tyson@tyson\.software"/);
+    assert.match(html, /id="footer-support-link" href="mailto:support@tyson\.software"/);
+    assert.match(html, /id="footer-privacy-link" href="\/privacy"/);
+    assert.match(html, /id="footer-terms-link" href="\/terms"/);
+    assert.match(html, /id="footer-x-link" href="https:\/\/x\.com\/TysonSoftware"/);
+    assert.match(html, /id="footer-youtube-link" href="https:\/\/www\.youtube\.com\/@tysonsoftware"/);
+    assert.match(html, /id="footer-instagram-link" href="https:\/\/www\.instagram\.com\/tysonsoftware\/"/);
+    assert.match(html, /id="footer-linkedin-link" href="https:\/\/www\.linkedin\.com\/company\/tyson-software"/);
+    assert.match(html, /id="footer-github-link" href="https:\/\/github\.com\/tyson-software"/);
+    assert.doesNotMatch(html, /id="footer-threads-link"|id="footer-facebook-link"/);
+
     assert.match(html, /\/assets\/mark-transparent\.svg/);
     assert.match(html, /\/assets\/apps\/lyria-journal\/icon\.svg/);
     assert.match(html, /\/assets\/apps\/sunday-voice\/icon\.svg/);
@@ -152,6 +179,23 @@ test('dev-server serves index.html, brand assets, and POST /api/waitlist with 20
       assert.equal(res.status, 200, `${assetPath} should return 200`);
       assert.match(res.headers.get('content-type') || '', mimeRegex, `${assetPath} MIME mismatch`);
     }
+
+    // Verify clean-URL legal pages (/privacy and /terms)
+    const privacyRes = await fetch(`${base}/privacy`);
+    assert.equal(privacyRes.status, 200);
+    assert.match(privacyRes.headers.get('content-type') || '', /text\/html/);
+    const privacyHtml = await privacyRes.text();
+    assert.match(privacyHtml, /<h1 class="legal-title">Privacy Policy<\/h1>/);
+    assert.match(privacyHtml, /support@tyson\.software/);
+    assert.match(privacyHtml, /og-1200x630\.png/);
+
+    const termsRes = await fetch(`${base}/terms`);
+    assert.equal(termsRes.status, 200);
+    assert.match(termsRes.headers.get('content-type') || '', /text\/html/);
+    const termsHtml = await termsRes.text();
+    assert.match(termsHtml, /<h1 class="legal-title">Terms of Service<\/h1>/);
+    assert.match(termsHtml, /support@tyson\.software/);
+    assert.match(termsHtml, /og-1200x630\.png/);
 
     const sundayIcon = await fetch(`${base}/assets/apps/sunday-voice/icon.svg`);
     const sundaySvg = await sundayIcon.text();

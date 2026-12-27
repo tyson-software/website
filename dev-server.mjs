@@ -88,7 +88,7 @@ export function createDevServer({ quiet = false } = {}) {
             ? '/assets/favicon.ico'
             : url.pathname;
       const cleanPath = decodeURIComponent(requestPath);
-      const resolved = path.resolve(__dirname, `.${cleanPath}`);
+      let resolved = path.resolve(__dirname, `.${cleanPath}`);
       if (resolved !== __dirname && !resolved.startsWith(`${__dirname}${path.sep}`)) {
         res.writeHead(403, { 'Content-Type': 'text/plain; charset=utf-8' });
         res.end('Forbidden');
@@ -96,7 +96,17 @@ export function createDevServer({ quiet = false } = {}) {
         return;
       }
 
-      const file = await fs.readFile(resolved);
+      let file;
+      try {
+        file = await fs.readFile(resolved);
+      } catch (err) {
+        if (err?.code === 'ENOENT' && !path.extname(resolved)) {
+          resolved = `${resolved}.html`;
+          file = await fs.readFile(resolved);
+        } else {
+          throw err;
+        }
+      }
       const ext = path.extname(resolved).toLowerCase();
       res.writeHead(200, {
         'Content-Type': MIME_TYPES[ext] || 'application/octet-stream',
