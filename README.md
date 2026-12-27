@@ -17,6 +17,8 @@ tysonsoftware/
 ├── index.html                  # Semantic markup, SEO & Open Graph tags, JSON-LD
 ├── privacy.html                # Studio-wide Privacy Policy (/privacy)
 ├── terms.html                  # Studio-wide Terms of Service (/terms)
+├── robots.txt                  # Crawler directives & sitemap reference
+├── sitemap.xml                 # XML sitemap for /, /privacy, and /terms
 ├── styles/
 │   ├── tokens.css              # Dark Editorial Craft Studio palette & per-app accent worlds
 │   ├── base.css                # Reset, film-grain texture, typography & scroll reveals
