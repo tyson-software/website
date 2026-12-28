@@ -62,7 +62,7 @@ npm test          # Runs waitlist unit + HTTP integration tests
 
 ## Deploying to Vercel & Configuring Waitlist Storage
 
-Deploy directly to Vercel from this repository (`vercel --prod` or via Vercel Git integration). `api/waitlist.js` works immediately out of the box (logging structured JSON signup events to Vercel Runtime Logs), and automatically persists signups when you configure any of these optional environment variables in Vercel Project Settings:
+Deploy directly to Vercel from this repository (`vercel --prod` or via Vercel Git integration). `api/waitlist.js` enforces per-IP rate limiting (5 requests per 10 minutes by default, backed by in-memory state + Vercel Runtime Cache, overridable via `WAITLIST_RATE_LIMIT_MAX` / `WAITLIST_RATE_LIMIT_WINDOW_MS`), logs PII-free status events without subscriber emails when unconfigured, and persists signups when you configure any of these optional environment variables in Vercel Project Settings:
 
 | Option | Environment Variables | Behavior |
 | :--- | :--- | :--- |
