@@ -65,9 +65,13 @@ export function createDevServer({ quiet = false } = {}) {
         }
         if (req.method === 'POST') {
           const bodyBuf = await readBody(req);
+          const headers = buildHeaders(req.headers);
+          if (!headers.has('x-real-ip') && !headers.has('x-forwarded-for') && req.socket?.remoteAddress) {
+            headers.set('x-forwarded-for', req.socket.remoteAddress);
+          }
           const webReq = new Request(url.toString(), {
             method: 'POST',
-            headers: buildHeaders(req.headers),
+            headers,
             body: bodyBuf,
           });
           const webRes = await waitlistPost(webReq);

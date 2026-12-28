@@ -1,12 +1,21 @@
-import test from 'node:test';
+import test, { beforeEach } from 'node:test';
 import assert from 'node:assert/strict';
-import { POST, OPTIONS } from '../api/waitlist.js';
+import fs from 'node:fs/promises';
+import { POST, OPTIONS, resetRateLimitStore } from '../api/waitlist.js';
 import { createDevServer } from '../dev-server.mjs';
 
-function makePostRequest(body) {
+beforeEach(() => {
+  resetRateLimitStore();
+});
+
+function makePostRequest(body, extraHeaders = {}) {
   return new Request('https://tyson.software/api/waitlist', {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers: {
+      'Content-Type': 'application/json',
+      'x-real-ip': '203.0.113.1',
+      ...extraHeaders,
+    },
     body: typeof body === 'string' ? body : JSON.stringify(body),
   });
 }
@@ -17,17 +26,111 @@ test('OPTIONS returns 204 with Allow header', async () => {
   assert.match(res.headers.get('allow') || '', /POST/);
 });
 
-test('POST accepts valid email and records to log fallback', async () => {
+test('POST accepts valid email without logging subscriber email when storage is unconfigured', async () => {
   delete process.env.RESEND_API_KEY;
   delete process.env.SUPABASE_URL;
   delete process.env.SUPABASE_SERVICE_ROLE_KEY;
   delete process.env.WAITLIST_WEBHOOK_URL;
 
-  const res = await POST(makePostRequest({ email: 'Friend@Example.com', app: 'sunday-voice' }));
-  assert.equal(res.status, 200);
-  const data = await res.json();
-  assert.equal(data.ok, true);
-  assert.match(data.message, /Sunday Voice/i);
+  const logs = [];
+  const origInfo = console.info;
+  const origLog = console.log;
+  const origWarn = console.warn;
+  const origError = console.error;
+  const capture = (...args) => logs.push(args.map(String).join(' '));
+  console.info = capture;
+  console.log = capture;
+  console.warn = capture;
+  console.error = capture;
+
+  try {
+    const res = await POST(makePostRequest({ email: 'PrivateUser@Example.com', app: 'sunday-voice' }));
+    assert.equal(res.status, 200);
+    assert.equal(res.headers.get('x-ratelimit-limit'), '5');
+    assert.equal(res.headers.get('x-ratelimit-remaining'), '4');
+    const data = await res.json();
+    assert.equal(data.ok, true);
+    assert.match(data.message, /Sunday Voice/i);
+
+    assert.equal(logs.length, 1);
+    const parsed = JSON.parse(logs[0]);
+    assert.equal(parsed.event, 'waitlist.signup');
+    assert.equal(parsed.app, 'sunday-voice');
+    assert.equal(parsed.storage, 'unconfigured');
+    assert.equal('email' in parsed, false);
+    assert.doesNotMatch(logs.join('\n'), /privateuser|example\.com|@/i);
+  } finally {
+    console.info = origInfo;
+    console.log = origLog;
+    console.warn = origWarn;
+    console.error = origError;
+  }
+});
+
+test('POST enforces per-IP rate limiting (429) and protects Resend quota', async () => {
+  let resendCalls = 0;
+  const origFetch = globalThis.fetch;
+  process.env.RESEND_API_KEY = 're_test_dummy_key';
+  delete process.env.RESEND_AUDIENCE_ID;
+  globalThis.fetch = async (url) => {
+    if (String(url).startsWith('https://api.resend.com/')) {
+      resendCalls += 1;
+    }
+    return new Response(JSON.stringify({ id: 'email_123' }), { status: 200 });
+  };
+
+  try {
+    for (let i = 0; i < 5; i += 1) {
+      const res = await POST(
+        makePostRequest(
+          { email: `user${i}@example.com`, app: 'sunday-voice' },
+          { 'x-real-ip': '203.0.113.10' }
+        )
+      );
+      assert.equal(res.status, 200, `Request ${i + 1} should succeed`);
+      assert.equal(res.headers.get('x-ratelimit-limit'), '5');
+      assert.equal(res.headers.get('x-ratelimit-remaining'), String(4 - i));
+    }
+    assert.equal(resendCalls, 5);
+
+    // 6th request from same IP must be rejected with 429 without calling Resend
+    const blocked = await POST(
+      makePostRequest(
+        { email: 'spammer@example.com', app: 'sunday-voice' },
+        { 'x-real-ip': '203.0.113.10' }
+      )
+    );
+    assert.equal(blocked.status, 429);
+    assert.equal(blocked.headers.get('x-ratelimit-remaining'), '0');
+    assert.ok(Number(blocked.headers.get('retry-after')) >= 1);
+    const blockedData = await blocked.json();
+    assert.equal(blockedData.ok, false);
+    assert.equal(resendCalls, 5);
+
+    // Spoofing x-forwarded-for cannot bypass x-real-ip rate limit on Vercel
+    const spoofed = await POST(
+      makePostRequest(
+        { email: 'spoof@example.com', app: 'sunday-voice' },
+        { 'x-real-ip': '203.0.113.10', 'x-forwarded-for': '192.0.2.99' }
+      )
+    );
+    assert.equal(spoofed.status, 429);
+    assert.equal(resendCalls, 5);
+
+    // Distinct IP gets its own independent bucket
+    const otherIp = await POST(
+      makePostRequest(
+        { email: 'other@example.com', app: 'sunday-voice' },
+        { 'x-real-ip': '198.51.100.22' }
+      )
+    );
+    assert.equal(otherIp.status, 200);
+    assert.equal(otherIp.headers.get('x-ratelimit-remaining'), '4');
+    assert.equal(resendCalls, 6);
+  } finally {
+    globalThis.fetch = origFetch;
+    delete process.env.RESEND_API_KEY;
+  }
 });
 
 test('POST rejects invalid or missing email with 400', async () => {
@@ -88,6 +191,32 @@ test('POST forwards valid signup to WAITLIST_WEBHOOK_URL when configured', async
     globalThis.fetch = origFetch;
     delete process.env.WAITLIST_WEBHOOK_URL;
   }
+});
+
+test('vercel.json configures a strict Content-Security-Policy alongside security headers', async () => {
+  const raw = await fs.readFile(new URL('../vercel.json', import.meta.url), 'utf8');
+  const config = JSON.parse(raw);
+  const globalRule = config.headers?.find((entry) => entry.source === '/(.*)');
+  assert.ok(globalRule, 'Global /(.*) header rule should exist');
+
+  const headerMap = new Map(globalRule.headers.map((h) => [h.key, h.value]));
+  assert.equal(headerMap.get('X-Content-Type-Options'), 'nosniff');
+  assert.equal(headerMap.get('X-Frame-Options'), 'DENY');
+  assert.equal(headerMap.get('Referrer-Policy'), 'strict-origin-when-cross-origin');
+  assert.equal(headerMap.get('Permissions-Policy'), 'camera=(), microphone=(), geolocation=()');
+
+  const csp = headerMap.get('Content-Security-Policy') || '';
+  assert.match(csp, /\bdefault-src 'self'/);
+  assert.match(csp, /\bscript-src 'self'/);
+  assert.match(csp, /\bstyle-src 'self' https:\/\/fonts\.googleapis\.com/);
+  assert.match(csp, /\bfont-src 'self' https:\/\/fonts\.gstatic\.com/);
+  assert.match(csp, /\bimg-src 'self' data:/);
+  assert.match(csp, /\bconnect-src 'self'/);
+  assert.match(csp, /\bframe-ancestors 'none'/);
+  assert.match(csp, /\bobject-src 'none'/);
+  assert.match(csp, /\bbase-uri 'self'/);
+  assert.match(csp, /\bform-action 'self'/);
+  assert.doesNotMatch(csp, /unsafe-inline|unsafe-eval/);
 });
 
 test('dev-server serves index.html, brand assets, and POST /api/waitlist with 200', async () => {
@@ -235,6 +364,8 @@ test('dev-server serves index.html, brand assets, and POST /api/waitlist with 20
       body: JSON.stringify({ email: 'integration@example.com', app: 'sunday-voice' }),
     });
     assert.equal(signup.status, 200);
+    assert.equal(signup.headers.get('x-ratelimit-limit'), '5');
+    assert.equal(signup.headers.get('x-ratelimit-remaining'), '4');
     const json = await signup.json();
     assert.equal(json.ok, true);
   } finally {
