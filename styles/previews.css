@@ -492,8 +492,8 @@
 }
 
 .lyria-play-btn {
-  width: 42px;
-  height: 42px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   background: linear-gradient(135deg, var(--lyria-sunset), var(--lyria-rose));
   color: #ffffff;
@@ -717,5 +717,16 @@
 
   .sunday-phrase-bar {
     flex-wrap: wrap;
+  }
+
+  .lyria-mood-btn,
+  .sunday-preset-btn,
+  .sunday-demo-btn,
+  .jdb-next-btn,
+  .jdb-reset-btn {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
   }
 }

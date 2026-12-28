@@ -118,8 +118,8 @@
 
 .mobile-menu-btn {
   display: none;
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   align-items: center;
   justify-content: center;
   border-radius: var(--radius-sm);
@@ -136,8 +136,9 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  min-height: 44px;
   gap: 0.55rem;
-  padding: 0.8rem 1.35rem;
+  padding: 0.85rem 1.35rem;
   border-radius: var(--radius-md);
   font-family: var(--font-sans);
   font-size: var(--text-sm);
@@ -999,6 +1000,16 @@
   .brand-mark {
     width: 32px;
     height: 32px;
+  }
+
+  .brand-link {
+    min-height: 44px;
+  }
+
+  .footer-link {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
   }
 
   .brand-wordmark {
