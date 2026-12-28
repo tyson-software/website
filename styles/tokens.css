@@ -14,7 +14,7 @@
   /* Ink & typography colors */
   --ink-primary: hsl(42 24% 94%);
   --ink-secondary: hsl(40 8% 68%);
-  --ink-muted: hsl(40 6% 49%);
+  --ink-muted: hsl(40 8% 58%);
   --ink-inverse: hsl(225 16% 7%);
 
   /* Architectural hairlines & specular edges */
@@ -49,7 +49,7 @@
   --lyria-paper-card: hsl(38 50% 99%);
   --lyria-ink: hsl(240 12% 11%);
   --lyria-ink-secondary: hsl(24 9% 40%);
-  --lyria-ink-muted: hsl(24 7% 55%);
+  --lyria-ink-muted: hsl(24 9% 43%);
   --lyria-border: hsla(26, 20%, 18%, 0.1);
   --lyria-sunset: hsl(24 88% 54%);
   --lyria-sunset-soft: hsla(24, 88%, 54%, 0.14);
