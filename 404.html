@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page not found — Tyson Software</title>
+  <meta name="description" content="This page isn't in the build.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0B0C0F">
+  <link rel="icon" href="/assets/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/assets/icon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="/assets/icon-512.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+  <link rel="manifest" href="/assets/site.webmanifest">
+
+  <!-- Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Lora:ital,wght@0,400;0,500;1,400;1,500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="/styles/tokens.css">
+  <link rel="stylesheet" href="/styles/base.css">
+  <link rel="stylesheet" href="/styles/components.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <!-- Sticky Architectural Header -->
+  <header id="site-header" class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="brand-link" aria-label="Tyson Software Home">
+        <img
+          src="/assets/mark-transparent.svg"
+          alt=""
+          width="36"
+          height="36"
+          class="brand-mark"
+          decoding="async"
+          fetchpriority="high"
+        >
+        <span class="brand-wordmark">tyson<span class="brand-dot">.</span>software</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="/#lyria-journal" class="nav-link">Lyria</a>
+        <a href="/#sunday-voice" class="nav-link">Sunday Voice</a>
+        <a href="/#just-dont-blunder" class="nav-link">Just Don't Blunder</a>
+        <a href="/#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <button
+        id="mobile-menu-btn"
+        class="mobile-menu-btn"
+        type="button"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="mobile-drawer"
+      >
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M3 6H17M3 10H17M3 14H17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <div id="mobile-backdrop" class="mobile-backdrop" aria-hidden="true"></div>
+  <nav id="mobile-drawer" class="mobile-drawer" aria-label="Mobile navigation" aria-hidden="true">
+    <div class="mobile-drawer-links">
+      <a href="/" class="mobile-drawer-link"><span>Home</span><span class="mono">←</span></a>
+      <a href="/#lyria-journal" class="mobile-drawer-link"><span>Lyria Journal</span><span class="mono">01</span></a>
+      <a href="/#sunday-voice" class="mobile-drawer-link"><span>Sunday Voice</span><span class="mono">02</span></a>
+      <a href="/#just-dont-blunder" class="mobile-drawer-link"><span>Just Don't Blunder</span><span class="mono">03</span></a>
+      <a href="/#contact" class="mobile-drawer-link"><span>Contact</span><span class="mono">↗</span></a>
+    </div>
+  </nav>
+
+  <main id="main-content">
+    <section class="not-found">
+      <div class="container not-found-inner">
+        <svg
+          class="not-found-art"
+          viewBox="0 0 280 240"
+          fill="none"
+          role="img"
+          aria-label="The Tyson Software bolt looking lost beside an empty window"
+        >
+          <circle cx="140" cy="112" r="92" fill="#16181E" stroke="rgba(240, 234, 220, 0.12)" stroke-width="1.5"/>
+          <circle cx="140" cy="112" r="78" stroke="rgba(240, 234, 220, 0.16)" stroke-width="1.2" stroke-dasharray="4 6" opacity="0.7"/>
+
+          <!-- Empty app window with a missing route -->
+          <rect x="72" y="156" width="136" height="50" rx="10" fill="#1C1F27" stroke="rgba(240, 234, 220, 0.16)" stroke-width="1.4"/>
+          <circle cx="86" cy="168" r="2.5" fill="#E8C48A"/>
+          <circle cx="96" cy="168" r="2.5" fill="rgba(240, 234, 220, 0.28)"/>
+          <circle cx="106" cy="168" r="2.5" fill="rgba(240, 234, 220, 0.18)"/>
+          <rect x="84" y="178" width="112" height="18" rx="5" fill="#111318" stroke="rgba(232, 196, 138, 0.55)" stroke-width="1.3" stroke-dasharray="4 4"/>
+
+          <!-- Dotted path that never lands -->
+          <path d="M168 150 C190 142 206 128 214 112" stroke="#E8C48A" stroke-width="2" stroke-dasharray="4 4" stroke-linecap="round" opacity="0.85"/>
+
+          <!-- Lost bolt, slightly off-kilter -->
+          <g transform="translate(92 38) rotate(-10 32 32) scale(1.62)">
+            <polygon points="15,10.88 51.13,10.88 48.94,19 37.75,19 20.69,37.88 25.81,19 12.81,19" fill="#FFB000"/>
+            <polygon points="37.75,19 35.31,30.19 44.13,30.19 24.44,53.06 28.5,37.88 20.69,37.88" fill="#F2F2F2"/>
+          </g>
+
+          <!-- Question marks -->
+          <path d="M208 48 C208 38 216 32 225 32 C234 32 240 38 240 46 C240 53 235 56 230 59 C227 61 226 63 226 66" stroke="#E8C48A" stroke-width="4.2" stroke-linecap="round"/>
+          <circle cx="226" cy="75" r="2.7" fill="#E8C48A"/>
+          <path d="M50 64 C50 56 56 52 63 52 C70 52 75 56 75 63 C75 68 71 71 67 73.5 C64.5 75 64 77 64 79.5" stroke="#F2F2F2" stroke-width="3.6" stroke-linecap="round" opacity="0.88"/>
+          <circle cx="64" cy="87" r="2.3" fill="#F2F2F2" opacity="0.88"/>
+          <path d="M232 100 C232 95 236 92 241 92 C246 92 250 95 250 99.5 C250 103 247 105 244 107 C242 108.2 241.5 109.8 241.5 111.5" stroke="#FFB000" stroke-width="3.1" stroke-linecap="round"/>
+          <circle cx="241.5" cy="118" r="2" fill="#FFB000"/>
+
+          <polygon points="92,40 93.7,44.2 98,46 93.7,47.8 92,52 90.3,47.8 86,46 90.3,44.2" fill="#E8C48A"/>
+          <polygon points="46,120 47.4,123.4 51,125 47.4,126.6 46,130 44.6,126.6 41,125 44.6,123.4" fill="#F2F2F2" opacity="0.7"/>
+        </svg>
+
+        <p class="not-found-pill">404 · Missing route</p>
+        <h1 class="not-found-title">This page isn't in the build.</h1>
+        <p class="not-found-lead">
+          The bolt went looking for this URL and came back empty-handed. Let's get you somewhere that actually ships.
+        </p>
+        <div class="not-found-actions">
+          <a href="/" class="btn btn-primary">
+            <span>Back to home</span>
+            <svg class="btn-arrow btn-arrow-right" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M3.25 8H12.75M12.75 8L8.75 4M12.75 8L8.75 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+          <a href="/#work" class="btn btn-secondary">Explore the apps</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact" class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <span>© 2026 Tyson Software LLC · Crafted by Tyson Williams</span>
+        <a href="/" class="footer-link">tyson.software</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="/scripts/main.js"></script>
+</body>
+</html>
