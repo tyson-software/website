@@ -15,6 +15,7 @@ Pure HTML, Vanilla CSS, and Vanilla ES Modules—zero frontend framework bloat�
 ```text
 tysonsoftware/
 ├── index.html                  # Semantic markup, SEO & Open Graph tags, JSON-LD
+├── 404.html                    # Branded not-found page for unknown URLs
 ├── privacy.html                # Studio-wide Privacy Policy (/privacy)
 ├── terms.html                  # Studio-wide Terms of Service (/terms)
 ├── robots.txt                  # Crawler directives & sitemap reference

@@ -122,8 +122,17 @@ export function createDevServer({ quiet = false } = {}) {
       log(200);
     } catch (err) {
       if (err?.code === 'ENOENT') {
-        res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
-        res.end('Not found');
+        try {
+          const notFound = await fs.readFile(path.join(__dirname, '404.html'));
+          res.writeHead(404, {
+            'Content-Type': 'text/html; charset=utf-8',
+            'Cache-Control': 'no-cache',
+          });
+          res.end(notFound);
+        } catch {
+          res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
+          res.end('Not found');
+        }
         log(404);
         return;
       }
