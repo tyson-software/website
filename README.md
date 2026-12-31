@@ -1,6 +1,6 @@
 # Tyson Software
 
-The official studio showcase website for **Tyson Software** (`https://tyson.software`) by Tyson Williams—featuring interactive previews for three focused web apps:
+The official studio showcase website for **Tyson Software** (`https://tyson.software`) by Tyson Williams—featuring interactive previews for three focused Expo apps for web, iOS, and Android:
 
 - **[Lyria Journal](https://lyria-journal.com)** — AI musical journal that turns personal entries into custom vocal or instrumental songs.
 - **[Sunday Voice](https://sundayvoice.app)** — Interactive vocal training crafted for uplifting music, with a 3-step voice check, live Pitch Highway, and custom songs tailored to your natural key.
